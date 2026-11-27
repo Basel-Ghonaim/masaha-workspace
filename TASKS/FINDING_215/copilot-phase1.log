@@ -1,0 +1,72 @@
+ ● skill(start-work-item)
+
+I’ll read the task prompt in full and follow only its phase 1; I’ll avoid repository mutations and stop after saving the requested plan.
+
+ MD Read C:\dev\masaha\workspace\TASKS\FINDING_215\1_PROMPT.md 47 lines read
+
+ MD Read docs\development\workflow.md L1:240 (240 lines read)
+
+ ● skill(write-plan)
+
+ MD Read CLAUDE.md 90 lines read
+
+ MD Read docs\architecture\findings\215-the-prototypes-home-and-today-line-disagree-with  9 lines r…
+         -production.md
+
+ MD Read docs\architecture\findings\README.md 181 lines read
+
+ MD Read docs\README.md 104 lines read
+
+ MD Read C:\dev\masaha\masaha-prototype\CLAUDE.md 93 lines read
+
+ MD Read docs\features\directory.md 234 lines read
+
+ MD Read C:\dev\masaha\masaha-prototype\README.md 130 lines read
+
+ HT Read C:\dev\masaha\masaha-prototype\prototype\Home.html 143 lines read
+
+ JX Read C:\dev\masaha\masaha-prototype\prototype\masaha\shared.jsx 695 lines read
+
+ HT Read C:\dev\masaha\masaha-prototype\prototype\Directory.html 512 lines read
+
+ / Search "TodayHours|openNow|Gaza|Asia/Gaza|today|weekday" in *.{ts,tsx} (apps\web\… 90 lines found
+
+ TS Read apps\web\src\features\directory\services\todayHours.ts 31 lines read
+
+ TS Read apps\web\src\features\directory\services\todayHours.unit.test.ts 47 lines read
+
+ TS Read apps\web\src\features\directory\hooks\home\useHomeSpaces.ts 95 lines read
+
+ MD Read docs\development\testing.md 61 lines read
+
+ MD Read C:\dev\masaha\masaha-prototype\CHANGES.md 363 lines read
+
+ / Search "decisions/Home.md" in C:\dev\masaha\masaha-prototype No matches found
+
+The sources confirm both reported mismatches: Home uses verified live status instead of the hours rule, and `TodayHours` uses the visitor’s local weekday. Production already uses Gaza’s day and Home’s `openNow`/`?open=1` contract. I’m checking the requested plan destination before writing it; I will not fetch, switch branches, or edit either repository.
+
+ ● List directory C:\dev\masaha\workspace\TASKS\FINDING_215 3 files found
+
+ $ Shell Check both repository worktrees without changing them 2 lines…
+   git -C C:\dev\masaha\app status --short --branch; git -C C:\dev\masaha\masaha-prototype status
+   --short --branch
+
+ ● Edit  Create C:\dev\masaha\workspace\TASKS\FINDING_215\2_PLAN.md (+127)
+
+ ● Edit  Edit C:\dev\masaha\workspace\TASKS\FINDING_215\2_PLAN.md (+3 -2)
+
+ MD Read C:\dev\masaha\workspace\TASKS\FINDING_215\2_PLAN.md 128 lines read
+
+ $ Shell Confirm both repositories remain unchanged 2 lines…
+   git -C C:\dev\masaha\app status --short --branch; git -C C:\dev\masaha\masaha-prototype status
+   --short --branch
+
+Saved the phase 1 plan to `C:\dev\masaha\workspace\TASKS\FINDING_215\2_PLAN.md`. Both repositories remain unchanged; stopping here as requested.
+
+
+
+Changes    +130 -2
+AI Credits 2.81 (3m 3s)
+Tokens     ↑ 802.3k (673.4k cached, 128.9k written) • ↓ 10.5k (6.8k reasoning)
+Resume     copilot --resume=763b4e28-909b-4690-a5e3-5b38ba594dcf
+EXIT 0
