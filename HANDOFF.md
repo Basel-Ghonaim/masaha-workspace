@@ -1,11 +1,10 @@
-# Masaha — the main supervisor's handoff (2026-11-24)
+# Masaha — the main supervisor's handoff (2026-11-28)
 
 You are taking over as the owner's **analyst and control room** for Masaha — the **main supervisor**. This file
-supersedes the 2026-11-18 handoff (archived as `_SHARED\HANDOFFS\HANDOFF_2026-11-18_to_11-24.md`: AUTH rounds 4–5,
-the free round, the model trial, Stitch, #152, #153). **You may not be Claude:** the rules that lived in Claude's private
-memory are in §8 — this file, the repository and `BOARD.md` are everything you have.
-**Read this file whole, then `BOARD.md` (its top lines are the newest), then `DESIGN\AUTH\0_OWNER_DECISIONS.md`
-(A1–A17).**
+supersedes the 2026-11-24 handoff (archived as `_SHARED\HANDOFFS\HANDOFF_2026-11-24_to_11-28.md`: the berry's role,
+sign in where the action is, the berry main action, the first Copilot delegations). **You may not be Claude:** the rules
+that lived in Claude's private memory are in §8 — this file, the repository and `BOARD.md` are everything you have.
+**Read this file whole, then `BOARD.md` (its top lines are the newest), then the task folders named in §2.**
 
 ## 0. The supervisors
 
@@ -41,83 +40,68 @@ memory are in §8 — this file, the repository and `BOARD.md` are everything yo
   worker's review, fix what he delegated, merge nothing. A worker that asks a question waits for him — you cannot type
   in its window.
 
-## 2. State (2026-11-24)
+## 2. State (2026-11-28)
 
-**`main` = `17a51adc`** (#153 merged 2026-11-24; main's CI and Vercel **success**, the live home and `/api/v1/spaces` 200). No open PR. Merged since the last handoff:
-- **#152** TABLE_SCROLL (finding 229: every `Table` scrolls in a `ScrollRegion`; #150's C1–C2);
-- **#153** TABLE_NAME (a table that fits says its name once: `ScrollRegion`'s `quietWhileFits`; `TableCaption`
-  removed; #152's notes).
+**`main` = `6b75df3b`** (#161). No open PR, no worker running. **Vercel FAILED on 6b75df3b and is not redeployed yet:**
+the build passed, then `apps/api/scripts/migrateOnDeploy.ts` failed with Prisma **P1001, can't reach the Neon database**
+(a connection failure at deploy time, not the PR — #161 is docs only). The live site still serves #160's deployment
+(`ed4d2ee3`, Vercel success); home and `/api/v1/spaces` answer 200. **First:** ask the owner to press **Redeploy** on
+`https://vercel.com/beso10/masaha/EdgsSFnYuC1KufeWK8fPKmhz8DgB` (he is signed in there; the supervisor is not, and the
+`vercel` CLI is refused by Claude Code's auto-mode classifier), then check the status of 6b75df3b.
 
-Nothing is carried to the next PR. Worktrees: `app` (on `main`) and `app-design`. Databases: `masaha_dev`,
-`masaha_test`, `masaha_design_test`. Docker and `masaha-postgres-1` may still be running (a worker started them).
+**The owner's weekly Claude usage was at 92 % on 2026-11-26** (Ultra plan). Spend carefully until it renews: small,
+decided tasks go to **Copilot CLI launched by the supervisor, who only watches** (§4); big design work waits.
 
-**The owner's word for the next session (2026-11-24):** no more small production tasks for now. He will discuss the
-next task with the new supervisor.
+### A. Merged since the last handoff (2026-11-24 → 27), all verified, CI and Vercel green unless said
+- **#154** ADR 0021 «Sign in where the action is» (docs, by Copilot).
+- **#155** WI-C1 `AdaptiveDialog` (a dialog from 768 px, a full-screen panel below it, Back closes it, focus back to
+  the trigger); `SignInPrompt` on it.
+- **#156** ADR 0022 «The berry on the main action» (docs, by Copilot); ADR 0019 gained a Revised line.
+- **#157** WI-C2 sign in in place: sign-in, register and the reset link's request inside the overlay; the reset page
+  signs in and returns to the space with the held action done; the password's condition as one line everywhere; two
+  Claude reviews (R1 security, R2 experience) → one fix round (S-1 a sign-out lets every held action go; S-2 a per-tab
+  mark on the held intent; and a real bug Chrome found: a temporary-password sign-in in place left a blank page —
+  `PasswordChangeGate` now redirects in an effect when the router is idle). Findings 230–234 recorded.
+- **#158** WI-B the berry main action: role `main-action` (light `spark-600` / white, hover `spark-700`; **dark keeps
+  the ink's light button — the owner's B1**, pinned by a test), opt-in `Button` variant `main`, one main action per
+  screen (~45 call sites; the desk's «تحصيل» rows stay filled ink), a main WhatsApp on the desktop space page;
+  ADR 0022's Revised line (dark).
+- **#159** WI-B2: the auth forms' main action + an audit of every screen and overlay (no deviation; dark shows no
+  berry). Screens with no main action left as they are (the owner may decide otherwise later).
+- **#160** finding 232 (by Copilot): `PASSWORD_RULES` removed, `PasswordRule` a literal union.
+- **#161** finding 215 (by Copilot): docs; with masaha-prototype `19b0581` (Home's «مفتوحة الآن» by `openNow`,
+  `?open=1`; `TodayHours` by Gaza's day). **Vercel failed here (above).**
 
-### A. The design work — where it stands (`DESIGN\AUTH\0_OWNER_DECISIONS.md` A1–A17)
+Task folders: `TASKS\AUTH_IN_PLACE\` (0_OWNER_DECISIONS, 1_ANALYSIS I1–I15, WI-A, WI-C1, WI-C2 with reviews and fix
+round), `TASKS\BERRY_PRIMARY\` (A18, B1, the trial, plan, review, fix round, WI-B2), `TASKS\FINDING_232\`,
+`TASKS\FINDING_215\`, `DESIGN\AUTH\0_OWNER_DECISIONS.md` (A1–A19), `DESIGN\AUTH\round6\`, `inplace-P1\`,
+`inplace-P2\` (the approved pictures). masaha-prototype `main` = `19b0581`, pushed (variants `Space details?v=inplace`,
+`Reset password?v=inplace`).
 
-- **Sign in, design B** (A13: ink masthead, two ways in) is still the fixed picture (`DESIGN\AUTH\round5-B\`).
-- **Why the rounds were weak (the supervisor's finding, 2026-11-20).** The briefs, not the designers, narrowed every
-  round: long ban lists, "choose the safest option", the old design system read before drawing. Round 4's Threshold
-  and round 5's B converged on one composition.
-- **The owner's rule since then (A14):** a design brief gives **principles, never prohibitions**, and a design worker
-  launches from a clean folder (no CLAUDE.md, no memory).
-- **The free round (A14–A15):**
-  - Claude Code built three directions in `C:\dev\masaha\free-round\`, copied to `DESIGN\AUTH\free-round\`.
-  - **Notebook:** rejected ("not professional").
-  - **Lights:** the page liked, the map rejected.
-  - **Berry:** its berry-to-plum colour liked, its layout, elements and light theme rejected.
-- **Design 4, the fusion (A16–A17):** Codex took Lights' structure and Berry's colour, without a map. Its step 1 was
-  not convincing, and the fusion stopped there.
-- **The model trial (A17):** Codex, OpenCode and Copilot each ran the free round's brief in
-  `C:\dev\masaha\design-trials\<tool>\`. Only Copilot finished; OpenCode and Codex were cut by a shutdown. The owner
-  judged the trial a waste of time.
-- **Google Stitch:**
-  - The owner's own web attempt was weak, so he switched to a staged method: the logo and the design system, then
-    the base layout, then the page.
-  - It is reached through the **Stitch MCP**: `@_davideast/stitch-mcp`, key in `.claude.json` under this project
-    (memory `stitch-mcp`).
-  - The owner **never signs his Google account into a browser**, and Claude in Chrome is unavailable (his extension
-    is on a free Claude account).
-  - **Step 1 is done:** project "Masaha sign-in" (`projects/6952382136728417437`), a style sheet of the current
-    system in `design-trials\stitch\step1\`. The colours and type are right. The logo became an empty box (the MCP
-    takes no images), and it invented a seat count.
-- **The owner's next design method (2026-11-22, not started; he paused it for production tasks):**
-  - **The worker:** a new Claude Code worker in a new folder inside `C:\dev\masaha\` (name not set; the supervisor
-    proposed `studio`). It has **read access to `app` and `masaha-prototype`** but is not bound by their rules or
-    documents; writes are blocked by settings, not words. It has its own Stitch MCP, writes Stitch prompts and reads
-    the designs, and edits only when the owner asks.
-  - **The way of working:** it works step by step in conversation with the owner, never one big brief. The first
-    message (written by the supervisor) holds the product's details, a first reading list and the full way of
-    working, with **no trace of the earlier rounds**.
-  - **Still open for the owner:** whether the identity (logo, ink + berry) is fixed for it, whether it sees the
-    earlier designs, and the folder's name.
-  - **The settling order the owner accepted:**
-    1. the folder and access;
-    2. Stitch, tested;
-    3. the product's details;
-    4. the reading list;
-    5. the way of working;
-    6. the first message, reviewed by him;
-    7. the launch.
+### B. Next, in the owner's order (nothing is running)
+1. **Vercel:** the owner's Redeploy; check it.
+2. **A retry in `migrateOnDeploy.ts`** (proposed, not approved): retry the connection a few times with a short wait on
+   P1001 before failing the deploy. Small and decided once approved; it touches deployment, so his word first. A
+   Copilot task.
+3. **The window flashes** the owner sees (his question, 2026-11-25; checked — nothing suspicious): the grant script
+   `TASKS\IDENTITY\scripts\heavy.mjs` reads free memory through PowerShell (line ~43) — replace with Node's
+   `os.freemem()` (workspace file, no PR); the scheduled tasks `masaha-workspace-snapshot` and
+   `portfolio-workspace-snapshot` run `powershell.exe -WindowStyle Hidden` (still flashes) — a hidden `wscript`
+   launcher, **only with his word** (a Windows setting). Also seen: `Git for Windows Updater` (git-bash at 11:45 or
+   after boot) and AMD `cncmd.exe` at logon — his to turn off.
+4. **Owner decisions waiting:** finding **231** (a sign-in over a page switches the page to the account's language —
+   keep, or keep the guest's language?); finding **230** (a success variant for `Alert`?). Then Copilot can build them.
+5. **After his limit renews (Claude work):** **P3 → WI-C3** (the full `/login` and `/register` pages on the overlay's
+   form; findings 233, 234 resolve there); the **brand surfaces** (the berry-to-plum scale; the trial showed public
+   pages hold almost no main button, so identity comes from these — start with the home page's opening, pictures
+   first); finding **221** (the README's shots and GIF under ink + berry; ~25 images, ffmpeg not installed — a Claude
+   worker).
+6. Older, unchanged: findings 23, 65, 152 (measurements / retention); Issue #81; GOOGLE_VERIFY paused; a custom
+   domain; the `studio` design worker idea (§2 of the archived 11-24 handoff); data notes («جاردن سبييس», «إليفييت هاب»,
+   Golden Hub's area).
 
-### B. GOOGLE_VERIFY — paused by the owner (unchanged since 2026-11-19)
-
-The consent screen's name and logo wait. Google sign-in works for everyone.
-
-### C. The owner's pending items
-
-1. Later:
-   - close Issue #81;
-   - measure findings 23, 65 and 152 after deployment;
-   - E2E at the end;
-   - the full project review, on his word.
-2. A custom domain (to discuss).
-3. **Issue #151** «Design restructure: the design system and the pages a visitor sees» tracks the design work (five
-   steps, ticked on merge).
-4. **Data notes from the free round** (production's directory data, not code):
-   - «جاردن سبييس» and «إليفييت هاب» spellings;
-   - Golden Hub filed under North Gaza though it sits in Gaza City.
+**Claude Code's CLI sign-in** was due to end 2026-11-26 → 29; it was checked logged in on 11-26 (`claude auth status`).
+If a worker fails to start, ask the owner to run `claude auth login`.
 
 ## 3. The owner's standing rules
 
@@ -164,9 +148,9 @@ The consent screen's name and logo wait. Google sign-in works for everyone.
 
 ## 5. Ledgers
 
-- **Findings:** open 23, 65, 152 (measurements due); 215 (the prototype's Home, paused with AUTH); 221 (the README's
-  Sea shots); 229 resolved by #152; 224 by #150; 217, 218, 219, 225, 226, 228 by #149; 220, 222, 223, 227 by #146. The
-  next free number is **230** (check the index). Nothing is carried to the next PR.
+- **Findings:** open 23, 65, 152 (measurements due); 221 (the README's Sea shots); 230, 231 (owner decisions);
+  233, 234 (resolve with WI-C3); 215 resolved by #161, 232 by #160; 229 resolved by #152; 224 by #150; 217, 218, 219, 225, 226, 228 by #149; 220, 222, 223, 227 by #146. The
+  next free number is **235** (check the index). Nothing is carried to the next PR.
 - **The owner's notes for the refactor:** `REFACTOR_NOTES.md`.
 - **Decisions:** each task's `0_OWNER_DECISIONS.md`; `DESIGN\DECISIONS\` (round 2's settled design decisions — round 3
   may overturn them, each said); `_SHARED\OPEN_DECISIONS.md`; `WORKER_B\DEPLOY\0_OWNER_DECISIONS.md`.
@@ -188,7 +172,7 @@ The consent screen's name and logo wait. Google sign-in works for everyone.
   Backup: private repo `Basel-Ghonaim/masaha-workspace`, the task `masaha-workspace-snapshot` at **08:00 and 17:30**
   (catches up at the next boot, runs on battery, retries 3×; a failed push is logged as FAILED). It had silently
   failed from 2026-11-09 to 11-20 (a 1.5 GB commit of browser profiles); repaired 2026-11-20.
-- **Worktrees now:** `app` (on `main`), `app-design` (detached at `main`; launch folder for headless reviews; its
+- **Worktrees now:** `app` (on `main` 6b75df3b), `app-design` (detached at `ed4d2ee3`; move it to `main` before use; launch folder for headless reviews; its
   `.env` on `masaha_dev` + `masaha_design_test`; Prisma client regenerated 2026-11-16). Removed 2026-11-16/17: `app-dr`,
   `app-cr` (junction-safe; an empty `app-cr` folder may remain, §2 C1). Removed on 2026-11-14: `app-b` (its branch
   `design/palette-lab` kept), `app-review`, 17 leftover lane folders; their uncommitted work in
@@ -314,3 +298,42 @@ The consent screen's name and logo wait. Google sign-in works for everyone.
   Never make empty commits for it. Private-repo commits count only if his profile shows private contributions.
 - **Stitch:** the MCP takes no images, so a logo has to be placed by hand. Stitch invents data (a seat count): say "no
   numbers, no fake data" in each prompt.
+
+## 10. Learned on 2026-11-24 → 28
+
+- **Headless workers (`claude -p`) end when their turn ends.** A worker that backgrounds its test runs and "waits"
+  ends its session, and its background runs die with it (C2's first run; WI-B2's run when the supervisor's session
+  closed). Every headless prompt says: **run heavy commands in the foreground; never end your turn while a run is
+  pending or before the report is written.** A run that ended mid-way is resumed with `claude -p --resume <id>`; back
+  up the worktree's uncommitted diff first (`git diff --binary` + the untracked list), and clear a stale
+  `heavy-slot-*` (a GRANT with no END) with a `super CLEAR` log line.
+- **An interactive worker launched from a Terminal tab stops at the workspace trust prompt** ("Adding a new
+  directory"). The supervisor never answers it for the owner; headless (`-p`) needs no prompt. The owner may launch
+  interactively himself (`claude --model claude-opus-5-5 --effort high --add-dir 'C:\dev\masaha\workspace'
+  --strict-mcp-config --no-chrome --settings 'C:\dev\masaha\workspace\_SHARED\worker-settings.json' --permission-mode
+  auto`, then paste the prompt line).
+- **Copilot CLI from the supervisor works for small decided tasks** (#160, #161): `GH_TOKEN="$(gh auth token)" copilot -p
+  '<prompt>' --name <task> --add-dir 'C:\dev\masaha\workspace' --allow-all-tools --deny-tool 'shell(git push)'
+  'shell(git commit)' 'shell(gh pr)' 'shell(git switch)' 'shell(git checkout)'` for phase 1 (plan only); phase 2 with
+  `--resume=<id>` and only `gh pr merge` / force-push / push to `main` denied. Without `GH_TOKEN` it fails at start
+  ("GitHub CLI token lookup timed out"). Tell it to build with `NODE_ENV=production` before `check:build` (the known
+  false alarm: `apps/web/.env` sets development, so the showcase enters a plain build). Phase 2 of a decided task may be
+  approved by the supervisor when the owner delegates it (FINDING_215). ~8–13 Copilot credits per task.
+- **Executor prompts:** never ask to compare `git log --format=%B` with a file — git adds one newline (Copilot stopped
+  on it, #154); check "no trailer" with `--format=%(trailers)` instead. Commit messages and PR bodies are plain prose,
+  no instructions to the executor inside them.
+- **Visual trials without code:** an injected stylesheet over the real screens (headless Chrome over CDP, the demo
+  accounts' passwords read by the script from `apps/api/.env`, never printed) gave the owner before / after pairs in an
+  hour (the berry trial, `Downloads\berry-trial-shots\`). It showed what pictures of one component could not: the
+  public pages hold almost no primary button.
+- **The owner checks every PR himself before the merge word:** start `api-app` / `web-app` (or `api-before` /
+  `web-before` for `app-design`) with `preview_start`, give the links and a short numbered test guide, stop the servers
+  by their id before merging.
+- **Two Claude reviewers by role** (R1 security, R2 experience) on the auth PR found a cross-account risk (S-1) and,
+  through the fix round's Chrome pass, a blank-page bug; a medium-effort targeted review sufficed for the design PR.
+  One fix round takes every point (C11).
+- **Vercel's deploy runs migrations** (`migrateOnDeploy.ts`): a Neon connection blip fails the deploy even for a docs
+  PR; the live site keeps the last good deployment. The supervisor cannot read Vercel logs (CLI refused, the browser
+  pane not signed in): ask the owner to paste them.
+- **Window flashes on the owner's laptop** come from our scheduled snapshot tasks and the grant script's PowerShell
+  calls (and Git's updater, AMD) — checked 2026-11-27: every process known and signed; nothing suspicious.

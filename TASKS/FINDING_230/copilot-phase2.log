@@ -1,0 +1,568 @@
+ MD Read C:\dev\masaha\workspace\TASKS\FINDING_230\2b_SUPERVISOR_REVIEW.md 32 lines read
+
+The supervisor’s six corrections are incorporated as controlling instructions. I’m checking the required clean, current `app-design` worktree before cutting its feature branch.
+
+ $ Shell Verify and fetch clean worktree before branch 4 lines…
+   git status --short --branch; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git fetch origin;
+   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git status --short --branch; git rev-parse HEAD;
+   git rev-parse origin/main
+
+ $ Shell Create feature branch from latest main 3 lines…
+   git switch -c feat/alert-success origin/main; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE };
+   git status --short --branch
+
+ {} Read apps\web\package.json 61 lines read
+
+ {} Read package.json 52 lines read
+
+ TX Read apps\web\src\shared\design-system\icons\GlyphIcon.component.test.tsx 38 lines read
+
+ MD Read docs\architecture\findings\232-password-rules-is-read-only-by-its-test-and-two-c 9 lines …
+         omments-still-say-checklist.md
+
+ {} Read apps\web\src\pages\showcase\fixtures.json L470:520 (51 lines read)
+
+ {} Read apps\web\src\pages\showcase\fixtures.json L1000:1050 (51 lines read)
+
+ / Search ""alert": \{" (apps\web\src\pages\showcase\fixtures.json) 2 lines found
+
+ {} Read apps\web\src\pages\showcase\fixtures.json L278:307 (30 lines read)
+
+ {} Read apps\web\src\pages\showcase\fixtures.json L1205:1234 (30 lines read)
+
+ ● Edit  Edit apps\web\src\shared\design-system\components\feedback\Alert\Alert.tsx (+7 -4)  Edit a…
+
+ $ Shell Run Alert component test alone 7 lines…                                                 10s
+   Set-Location C:\dev\masaha\app-design\apps\web; npx vitest run --project component
+   src/shared/design-system/components/feedback/Alert/Alert.component.test.tsx
+
+ ● Edit  Edit apps\web\src\shared\design-system\components\feedback\Alert\Alert.tsx (+1 -1)
+
+ ✗ Shell Verify Alert icon test catches broken mapping Failed with exit code 1   RUN  v5.0.2 C:/… 8s
+   Set-Location C:\dev\masaha\app-design\apps\web; npx vitest run --project component
+   src/shared/design-system/components/feedback/Alert/Alert.component.test.tsx
+   RUN  v5.0.2 C:/dev/masaha/app-design/apps/web
+   
+    ❯ |component| src/shared/design-system/components/feedback/Alert/Alert.component.test.tsx (5 
+   tests | 1 failed) 355ms
+      ❯ Alert (5)
+        × shows its variant icon, a given one, or none 31ms
+   
+   ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+   
+    FAIL  |component| src/shared/design-system/components/feedback/Alert/Alert.component.test.tsx > 
+   Alert > shows its variant icon, a given one, or none
+   Error: expect(element).toHaveClass("lucide-circle-check")
+   
+   Expected the element to have class:
+     lucide-circle-check
+   Received:
+     lucide lucide-info
+    ❯ src/shared/design-system/components/feedback/Alert/Alert.component.test.tsx:52:44
+        50|
+        51|     rerender(<Alert variant="success">Changes saved</Alert>);
+        52|     expect(container.querySelector('svg')).toHaveClass('lucide-circle-…
+          |                                            ^
+        53|
+        54|     rerender(
+   
+   ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+   
+   
+    Test Files  1 failed (1)
+         Tests  1 failed | 4 passed (5)
+      Start at  14:45:06
+      Duration  4.93s (import 39%, environment 37%, setup 11%, tests 8%, transform 5%)
+   Failed with exit code 1
+
+ ● Edit  Edit apps\web\src\shared\design-system\components\feedback\Alert\Alert.tsx (+1 -1)
+
+ $ Shell Rerun Alert component test after restoring icon 7 lines…                                 6s
+   Set-Location C:\dev\masaha\app-design\apps\web; npx vitest run --project component
+   src/shared/design-system/components/feedback/Alert/Alert.component.test.tsx
+
+ ● Edit  Create C:\dev\masaha\workspace\TASKS\FINDING_230\COMMIT_1.txt (+5)
+
+ $ Shell Stage and commit Alert success variant 14 lines…
+   git status --short; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git add
+   apps/web/src/shared/design-system/components/feedback/Alert/Alert.tsx
+   apps/web/src/shared/design-system/components/feedback/Alert/Alert.component.test.tsx
+   apps/web/src/pages/showcase/sections/feedback/AlertSection.tsx
+   apps/web/src/pages/showcase/fixtures.json docs/frontend/design-system/foundation.md; if
+   ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git status --short; git commit -F
+   C:\dev\masaha\workspace\TASKS\FINDING_230\COMMIT_1.txt
+
+Commit 1 is in place; its focused test passed, failed as expected when the success icon was intentionally mapped to `InfoIcon`, then passed after restoration. I’m applying the notice and finding-resolution changes next.
+
+ ✗ Edit  Edit apps\web\src\pages\site\auth\in-place\ChangedNotice.tsx  Edit apps\web\src\pages\site…
+   Error: Failed to find expected lines in C:\dev\masaha\app-design\docs\architecture\findings\230-t
+   he-layers-alert-has-no-success-variant.md:
+   **Status:** Open · **Date:** 2026-11-24
+   
+   **Evidence:** the approved picture of the sign-in over a page (masaha-prototype, `Space 
+   details/inplace.jsx`, the view «changed», A1) draws «تم تغيير كلمة المرور» as a success notice: 
+   the success's subtle surface, its border and a tick. The layer's `Alert` 
+   (`apps/web/src/shared/design-system/components/feedback/Alert/Alert.tsx`) has three variants, 
+   `info`, `warning` and `destructive`, and no `success`; the prototype paints its own over `info` 
+   with page CSS (`.inplace-done`). The tokens a success alert needs exist (`success`, 
+   `success-subtle`, `success-subtle-foreground`, foundation §5).
+   
+   **Resolves when:** the owner decides whether a success notice is a variant of `Alert` (foundation
+    §12, its contrast verified as the other three's), and, if it is, the sign-in's notice takes it.
+
+ MD Read docs\architecture\findings\230-the-layers-alert-has-no-success-variant.md 7 lines read
+
+ TX Read apps\web\src\pages\site\auth\in-place\ChangedNotice.tsx 17 lines read
+
+ MD Read docs\architecture\findings\README.md L1:165 (165 lines read)
+
+ TX Read apps\web\src\pages\site\auth\in-place\inPlaceSignIn.component.test. L478:496 (19 lines re…
+         tsx
+
+ ● Edit  Edit docs\architecture\findings\230-the-layers-alert-has-no-success-variant.md (+3 -1)  Ed…
+
+ $ Shell Run in-place sign-in component test alone 7 lines…                                      50s
+   Set-Location C:\dev\masaha\app-design\apps\web; npx vitest run --project component
+   src/pages/site/auth/in-place/inPlaceSignIn.component.test.tsx
+
+ ● Edit  Edit apps\web\src\pages\site\auth\in-place\ChangedNotice.tsx (+1 -1)
+
+ ✗ Shell Verify changed notice test catches info variant Failed with exit code 1   RUN  v5.0.2 … 44s
+   Set-Location C:\dev\masaha\app-design\apps\web; npx vitest run --project component
+   src/pages/site/auth/in-place/inPlaceSignIn.component.test.tsx
+   RUN  v5.0.2 C:/dev/masaha/app-design/apps/web
+   
+    ❯ |component| src/pages/site/auth/in-place/inPlaceSignIn.component.test.tsx (31 tests | 1 
+   failed) 31361ms
+      ❯ the sign-in over the page (31)
+        × turns into the sign-in once a reset completes in another tab, the email filled and the 
+   password focused (A1) 829ms
+   
+   ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+   
+    FAIL  |component| src/pages/site/auth/in-place/inPlaceSignIn.component.test.tsx > the sign-in 
+   over the page > turns into the sign-in once a reset completes in another tab, the email filled 
+   and the password focused (A1)
+   Error: expect(element).toHaveAttribute("data-variant", "success") // 
+   element.getAttribute("data-variant") === "success"
+   
+   Expected the element to have attribute:
+     data-variant="success"
+   Received:
+     data-variant="info"
+    ❯ src/pages/site/auth/in-place/inPlaceSignIn.component.test.tsx:486:27
+       484|     const changedNotice = within(dialog).getByRole('status');
+       485|     expect(changedNotice).toHaveTextContent('Your password was changed…
+       486|     expect(changedNotice).toHaveAttribute('data-variant', 'success');
+          |                           ^
+       487|     expect(within(dialog).getByLabelText('Email')).toHaveValue('sara@e…
+       488|     await waitFor(() => {
+   
+   ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+   
+   
+    Test Files  1 failed (1)
+         Tests  1 failed | 30 passed (31)
+      Start at  14:46:53
+      Duration  39.98s (tests 79%, transform 8%, import 6%, environment 6%, setup 2%)
+   Failed with exit code 1
+
+ ● Edit  Edit apps\web\src\pages\site\auth\in-place\ChangedNotice.tsx (+1 -1)
+
+ $ Shell Rerun sign-in test after restoring success 7 lines…                                     42s
+   Set-Location C:\dev\masaha\app-design\apps\web; npx vitest run --project component
+   src/pages/site/auth/in-place/inPlaceSignIn.component.test.tsx
+
+ ● Edit  Create C:\dev\masaha\workspace\TASKS\FINDING_230\COMMIT_2.txt (+5)
+
+ $ Shell Stage and commit changed notice and finding 11 lines…
+   git status --short; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git add
+   apps/web/src/pages/site/auth/in-place/ChangedNotice.tsx
+   apps/web/src/pages/site/auth/in-place/inPlaceSignIn.component.test.tsx
+   docs/architecture/findings/230-the-layers-alert-has-no-success-variant.md
+   docs/architecture/findings/README.md; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git status
+   --short; git commit -F C:\dev\masaha\workspace\TASKS\FINDING_230\COMMIT_2.txt
+
+Both atomic commits are made, and the notice break also failed on the expected `data-variant` mismatch before restoration. I’m formatting, then running the prescribed checks sequentially on this branch.
+
+ $ Shell Format repository files before validation output too large to show (200.4 KB)…          28s
+   npm run format
+
+ $ Shell Confirm formatter changed no out-of-scope files 1 line…
+   git status --short --branch
+
+ $ Shell Run repository format check 5 lines…                                                    26s
+   npm run format:check
+
+ $ Shell Run repository lint 2 lines…                                                         2m 11s
+   npm run lint
+
+ $ Shell Run workspace typecheck 14 lines…                                                       32s
+   npm run typecheck
+
+ $ Shell Run design-system class constraints check 8 lines…
+   npm run check:classes
+
+ $ Shell Run documentation and cited-path link check 8 lines…
+   npm run check:links
+
+ $ Shell Run tracked-file conflict marker check 8 lines…
+   npm run check:conflicts
+
+ $ Shell Run unit test lane 48 lines…                                                            48s
+   npm run test:unit
+
+ $ Shell Run component test lane 12 lines…                                                     4m 0s
+   npm run test:component
+
+ ● Read shell output Waiting up to 120 seconds for command output 12 lines…                    2m 0s
+
+ ● Read shell output Waiting up to 180 seconds for command output 20 lines…                   1m 42s
+
+ $ Shell Check worktree state after validation 1 line…
+   git status --short --branch
+
+ $ Shell Verify the two planned commit subjects 2 lines…
+   git log origin/main..HEAD --format=%s
+
+ $ Shell Verify changed-file scope 10 lines…
+   git diff --stat origin/main..HEAD
+
+ ✗ Shell Verify commits have no trailers Failed with exit code 1  trailers : The term 'trailers' is…
+   git log origin/main..HEAD --format=%(trailers)
+   trailers : The term 'trailers' is not recognized as the name of a cmdlet, function, script file, 
+   or operable program. 
+   Check the spelling of the name, or if a path was included, verify that the path is correct and 
+   try again.
+   At line:2 char:38
+   + git log origin/main..HEAD --format=%(trailers)
+   +                                      ~~~~~~~~
+       + CategoryInfo          : ObjectNotFound: (trailers:String) [], CommandNotFoundException
+       + FullyQualifiedErrorId : CommandNotFoundException
+   Failed with exit code 1
+
+ $ Shell Verify commits have no trailers No Content
+   git log origin/main..HEAD --format='%(trailers)'
+
+ ● skill(open-pr)
+
+All prescribed local checks have passed, including 1,477 unit and 2,274 component tests. I’m doing the pre-push scope/truth review and will update the finding with the actual next PR number before the branch push.
+
+ $ Shell Review branch diff and sync before push 231 lines…
+   git fetch origin; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git status --short --branch;
+   git diff --check origin/main..HEAD; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git diff
+   --stat origin/main..HEAD; git diff --color=never origin/main..HEAD
+
+ $ Shell Check clean state before PR number amendment 1 line…
+   git status --short --branch
+
+ $ Shell Check available PR labels 21 lines…
+   gh label list --limit 200
+
+ $ Shell Find latest issue number 1 line…
+   gh issue list --state all --limit 1 --json number,title --jq '.[0]'
+
+ $ Shell Find latest pull request number 1 line…
+   gh pr list --state all --limit 1 --json number,title --jq '.[0]'
+
+ $ Shell Run workspace production build 164 lines…                                               14s
+   npm run build
+
+ ✗ Shell Verify production bundle boundaries Failed with exit code 1  Output too large to read at o…
+   npm run check:build
+   Output too large to read at once (78.0 KB). Saved to: C:\Users\basel\AppData\Local\Temp\179587098
+   5262-copilot-tool-output-18420-fe6e2568-060a-49c0-9a93-850897cb1f2c.txt
+   Consider using tools like rg (for searching), head/tail (for viewing start/end), view with 
+   view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+   
+   Preview (first 500 chars):
+   
+   > check:build
+   > npm run check:build -w @masaha/web
+   
+   
+   > @masaha/web@0.0.0 check:build
+   > node scripts/checkBuild.ts
+   
+   dist/assets/dashboard-BVDRZnB3.js  Cards
+   dist/assets/dashboard-shared-RS998Tt4.js  Cards
+   dist/assets/design-system-C7fnsJfV.js  Logo
+   dist/assets/design-system-C7fnsJfV.js  Heatmap
+   dist/assets/HomePage-byMpwJPp.js  Cards
+   dist/assets/index-Bofw0ac0.js  Rejected
+   dist/assets/showcase-BVCZpw2T.js  __showcase
+   dist/assets/showcase-BVCZpw2T.js  Masaha design system showcase
+   dist/assets/sho
+   Failed with exit code 1
+
+ ● Read ~\AppData\Local\Temp\1795870985262-copilot-tool-output-18420-fe6e2568-060a-49c0 1202 lines…
+        -9a93-850897cb1f2c.txt
+
+The production build passed, but `check:build` failed because it detected the development showcase in the build output. I’m tracing whether this is caused by these changes or is a pre-existing build configuration issue; I won’t change out-of-scope files.
+
+ TS Read apps\web\scripts\checkBuild.ts 335 lines read
+
+ TS Read apps\web\vite.config.ts 124 lines read
+
+ / Search "showcase|__SHOWCASE__|import\.meta\.env\.DEV" in *.tsx (apps\web\src\app) 5 lines found
+
+ $ Shell Confirm build artifacts did not dirty tracked files 1 line…
+   git status --short --branch
+
+ ● Edit  Create C:\dev\masaha\workspace\TASKS\FINDING_230\PR_BODY.md (+38)
+
+ $ Shell Confirm worktree clean before amendment 1 line…
+   git status --short --branch
+
+ $ Shell Confirm latest issue number before push 1 line…
+   gh issue list --state all --limit 1 --json number,title --jq '.[0]'
+
+ $ Shell Confirm latest PR number before push 1 line…
+   gh pr list --state all --limit 1 --json number,title --jq '.[0]'
+
+ ● Edit  Edit docs\architecture\findings\230-the-layers-alert-has-no-success-variant.md (+1 -1)
+
+ $ Shell Amend commit 2 with PR number 162 5 lines…
+   git status --short; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git add
+   docs/architecture/findings/230-the-layers-alert-has-no-success-variant.md; if ($LASTEXITCODE -ne
+   0) { exit $LASTEXITCODE }; git status --short; git commit --amend --no-edit
+
+ $ Shell Recheck formatting after PR number amendment 5 lines…                                   25s
+   npm run format:check
+
+ $ Shell Recheck links after PR number amendment 8 lines…
+   npm run check:links
+
+ $ Shell Verify clean branch and commit metadata 3 lines…
+   git status --short --branch; git log origin/main..HEAD --format=%s; git log origin/main..HEAD
+   --format='%(trailers)'
+
+ $ Shell Confirm issue number immediately before push 1 line…
+   gh issue list --state all --limit 1 --json number,title --jq '.[0]'
+
+ $ Shell Confirm PR number immediately before push 1 line…
+   gh pr list --state all --limit 1 --json number,title --jq '.[0]'
+
+ $ Shell Push feature branch to origin 7 lines…
+   git push -u origin feat/alert-success
+
+The branch is pushed with the corrected finding reference `#162`. The PR description discloses the build-boundary check failure and leaves that check and the supervisor’s visual review unchecked.
+
+ ✗ Shell Open pull request for Alert success variant Failed with exit code 1  unknown argument "fea…
+   gh pr create --assignee @me --label feat --label area:web --label area:design-system --label
+   area:docs --title "feat(design-system): add a success alert" --body-file
+   C:\dev\masaha\workspace\TASKS\FINDING_230\PR_BODY.md
+   unknown argument "feat"; please quote all values that have spaces
+   
+   Usage:  gh pr create [flags]
+   
+   Flags:
+     -a, --assignee login       Assign people by their login. Use "@me" to self-assign.
+     -B, --base branch          The branch into which you want your code merged
+     -b, --body string          Body for the pull request
+     -F, --body-file file       Read body text from file (use "-" to read from standard input)
+     -d, --draft                Mark pull request as a draft
+         --dry-run              Print details instead of creating the PR. May still push git 
+   changes.
+     -e, --editor               Skip prompts and open the text editor to write the title and body 
+   in. The first line is the title and the remaining text is the body.
+     -f, --fill                 Use commit info for title and body
+         --fill-first           Use first commit info for title and body
+         --fill-verbose         Use commits msg+body for description
+     -H, --head branch          The branch that contains commits for your pull request (default 
+   [current branch])
+     -l, --label name           Add labels by name
+     -m, --milestone name       Add the pull request to a milestone by name
+         --no-maintainer-edit   Disable maintainer's ability to modify pull request
+     -p, --project title        Add the pull request to projects by title
+         --recover string       Recover input from a failed run of create
+     -r, --reviewer handle      Request reviews from people or teams by their handle
+     -T, --template file        Template file to use as starting body text
+     -t, --title string         Title for the pull request
+     -w, --web                  Open the web browser to create a pull request
+   Failed with exit code 1
+
+ $ Shell Create labelled pull request 1 line…                                                     7s
+   gh pr create --assignee "@me" --label "feat" --label "area:web" --label "area:design-system"
+   --label "area:docs" --title "feat(design-system): add a success alert" --body-file
+   "C:\dev\masaha\workspace\TASKS\FINDING_230\PR_BODY.md"
+
+ $ Shell Read PR URL, head SHA and merge state 1 line…
+   gh pr view 162 --json url,headRefOid,mergeStateStatus,title
+
+ ✗ Shell Check initial CI status for PR 162 Failed with exit code 8  CodeRabbit    skipping    0   …
+   gh pr checks 162
+   CodeRabbit      skipping        0       https://coderabbit.ai?utm_source=cr_app&utm_medium=github
+          
+   build   pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697870       
+   check:classes   pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697845       
+   check:conflicts pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987698072       
+   check:links     pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697935       
+   format:check    pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697956       
+   lint    pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697947       
+   test:api        pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697699       
+   test:component  pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697911       
+   test:unit       pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697880       
+   typecheck       pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697894
+   Failed with exit code 8
+
+ ✗ Shell Poll PR 162 checks after two minutes Failed with exit code 8  CodeRabbit    skipping… 2m 1s
+   Start-Sleep -Seconds 120; gh pr checks 162
+   CodeRabbit      skipping        0       https://coderabbit.ai?utm_source=cr_app&utm_medium=github
+          
+   format:check    pass    1m33s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697956       
+   lint    pass    2m6s    
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697947       
+   typecheck       pass    1m26s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697894       
+   test:component  pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697911       
+   test:unit       pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697880       
+   build   pass    1m15s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697870       
+   check:classes   pass    1m16s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697845       
+   check:conflicts pass    48s     
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987698072       
+   check:links     pass    1m17s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697935       
+   test:api        pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697699
+   Failed with exit code 8
+
+ ✗ Shell Poll PR 162 checks after two minutes Failed with exit code 8  CodeRabbit    skipping… 2m 1s
+   Start-Sleep -Seconds 120; gh pr checks 162
+   CodeRabbit      skipping        0       https://coderabbit.ai?utm_source=cr_app&utm_medium=github
+          
+   format:check    pass    1m33s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697956       
+   lint    pass    2m6s    
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697947       
+   test:unit       pass    2m13s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697880       
+   typecheck       pass    1m26s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697894       
+   test:component  pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697911       
+   build   pass    1m15s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697870       
+   check:classes   pass    1m16s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697845       
+   check:conflicts pass    48s     
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987698072       
+   check:links     pass    1m17s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697935       
+   test:api        pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697699
+   Failed with exit code 8
+
+ ✗ Shell Poll PR 162 checks after two minutes Failed with exit code 8  CodeRabbit    skipping… 2m 1s
+   Start-Sleep -Seconds 120; gh pr checks 162
+   CodeRabbit      skipping        0       https://coderabbit.ai?utm_source=cr_app&utm_medium=github
+          
+   format:check    pass    1m33s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697956       
+   lint    pass    2m6s    
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697947       
+   test:unit       pass    2m13s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697880       
+   typecheck       pass    1m26s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697894       
+   test:component  pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697911       
+   build   pass    1m15s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697870       
+   check:classes   pass    1m16s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697845       
+   check:conflicts pass    48s     
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987698072       
+   check:links     pass    1m17s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697935       
+   test:api        pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697699
+   Failed with exit code 8
+
+ ✗ Shell Poll PR 162 checks after two minutes Failed with exit code 8  CodeRabbit    skipping… 2m 1s
+   Start-Sleep -Seconds 120; gh pr checks 162
+   CodeRabbit      skipping        0       https://coderabbit.ai?utm_source=cr_app&utm_medium=github
+          
+   build   pass    1m15s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697870       
+   check:classes   pass    1m16s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697845       
+   check:conflicts pass    48s     
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987698072       
+   check:links     pass    1m17s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697935       
+   format:check    pass    1m33s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697956       
+   lint    pass    2m6s    
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697947       
+   test:component  pass    7m48s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697911       
+   test:unit       pass    2m13s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697880       
+   typecheck       pass    1m26s   
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697894       
+   test:api        pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46147844476/job/140987697699
+   Failed with exit code 8
+
+ $ Shell Poll PR 162 checks after two minutes 11 lines…                                        2m 1s
+   Start-Sleep -Seconds 120; gh pr checks 162
+
+ $ Shell Verify PR 162 is clean after CI 1 line…
+   gh pr view 162 --json url,headRefOid,mergeStateStatus,title
+
+ ● skill(final-report)
+
+CI passed on the pushed head and GitHub reports `CLEAN`. I’m performing the required early conflict check against the other open PRs before detaching and writing the final report.
+
+ $ Shell Verify local and pushed PR head SHA 2 lines…
+   git rev-parse HEAD; git ls-remote origin refs/heads/feat/alert-success
+
+ $ Shell List open PRs for early conflict check 1 line…
+   gh pr list --state open --json
+   number,title,headRefName,headRefOid,headRepositoryOwner,headRepository,url
+
+ $ Shell Capture final CI checks for report 11 lines…
+   gh pr checks 162
+
+ $ Shell Detach clean worktree at origin/main 4 lines…
+   git status --short --branch; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git switch --detach
+   origin/main; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git status --short --branch; git
+   rev-parse HEAD
+
+ $ Shell Capture final commit hashes and scope stat 22 lines…
+   git log origin/main..origin/feat/alert-success --format='%H%n%s%n%b---' ; git diff --stat
+   origin/main..origin/feat/alert-success
+
+ ● Edit  Create C:\dev\masaha\workspace\TASKS\FINDING_230\4_REPORT.md (+66)
+
+ MD Read C:\dev\masaha\workspace\TASKS\FINDING_230\4_REPORT.md 66 lines read
+
+ $ Shell Verify final detached clean worktree 2 lines…
+   git status --short --branch; git rev-parse HEAD
+
+Implemented the success Alert variant and updated the changed-password notice. PR [#162](https://github.com/Basel-Ghonaim/masaha/pull/162) passed CI and is `CLEAN`; the report is saved at `C:\dev\masaha\workspace\TASKS\FINDING_230\4_REPORT.md`.
+
+One caveat: local `npm run check:build` failed after finding the development showcase in production output. It was disclosed in the PR and report; fixing it would exceed the approved file scope.
+
+
+
+Changes    +427 -14
+AI Credits 17.48 (40m 20s)
+Tokens     ↑ 11.9m (11.5m cached, 201.8k written) • ↓ 32.3k (17.1k reasoning)
+Resume     copilot --resume=3b9cf864-9226-4589-aeb8-ffa9cdb0c178

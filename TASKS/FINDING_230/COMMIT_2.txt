@@ -1,0 +1,5 @@
+fix(auth): show the changed notice as success
+
+The sign-in's changed-password notice drew an info alert with a tick
+passed as its icon. It now takes the success variant. Finding 230 is
+resolved.

@@ -1,0 +1,182 @@
+I’ll read the fix-round instructions first, then apply only that requested change, validate it, update the report, and leave the PR unmerged.
+
+ MD Read C:\dev\masaha\workspace\TASKS\FINDING_230\5_FIX_ROUND.md 34 lines read
+
+ MD Read C:\dev\masaha\workspace\TASKS\FINDING_230\4_REPORT.md 66 lines read
+
+ $ Shell Check repository state 5 lines…
+   git status --short --branch; git branch --list "feat/alert-success"
+   "backup/alert-success-pre-fix"; git log --oneline -3
+
+ $ Shell Fetch and switch to feature branch 3 lines…
+   git fetch origin; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $ahead = git log
+   origin/feat/alert-success..feat/alert-success --oneline 2>$null; if ($LASTEXITCODE -eq 0 -and
+   $ahead) { Write-Error 'Local branch has unpushed commits'; exit 1 }; git switch
+   feat/alert-success; if ($LASTEXITCODE -ne 0) { git switch -c feat/alert-success
+   origin/feat/alert-success }
+
+ / Search "معلومة، تحذير، خطأ|Information, warning and error" (apps\web\src\pages\sho… 2 lines found
+
+ $ Shell Create local backup branch 1 line…
+   git branch backup/alert-success-pre-fix; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git
+   status --short --branch
+
+ ● Edit  Edit apps\web\src\pages\showcase\fixtures.json (+2 -2)
+
+The scoped fixture captions are updated. I’m now running the required checks sequentially, then I’ll fold the fix into commit 1 and verify the rewritten history before CI.
+
+ $ Shell Check repository formatting 5 lines…                                                    26s
+   npm run format:check
+
+ $ Shell Check repository links 8 lines…
+   npm run check:links
+
+ $ Shell Create fixup commit for caption change 2 lines…
+   git add apps/web/src/pages/showcase/fixtures.json; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE
+   }; git commit --fixup f199d66e6b9dae699f2a442a0e1de025f4719ca6
+
+ $ Shell Autosquash fix into first commit 1 line…
+   $env:GIT_SEQUENCE_EDITOR=':'; git rebase -i --autosquash origin/main; $code=$LASTEXITCODE;
+   Remove-Item Env:GIT_SEQUENCE_EDITOR -ErrorAction SilentlyContinue; exit $code
+
+ $ Shell Verify branch state 4 lines…
+   git status --short --branch; git log --oneline --decorate -3
+
+ $ Shell Verify rebased commit subjects 3 lines…
+   git log origin/main..HEAD --format=%s; Write-Output '--- trailers ---'; git log origin/main..HEAD
+   --format='%(trailers)'
+
+ $ Shell Verify scoped diff 13 lines…
+   git diff --stat origin/main..HEAD; Write-Output '--- backup diff ---'; git diff --stat
+   backup/alert-success-pre-fix HEAD; git diff -- backup/alert-success-pre-fix HEAD --
+   apps/web/src/pages/showcase/fixtures.json
+
+ $ Shell Confirm only captions changed 22 lines…
+   git diff backup/alert-success-pre-fix HEAD -- apps/web/src/pages/showcase/fixtures.json
+
+ $ Shell Recheck formatting after rebase 5 lines…                                                26s
+   npm run format:check
+
+ $ Shell Run repository lint 2 lines…                                                         2m 16s
+   npm run lint
+
+ $ Shell Run repository typecheck 14 lines…                                                      41s
+   npm run typecheck
+
+ ✗ Shell Run focused Alert component test Failed with exit code 1  ⎯⎯⎯⎯⎯⎯⎯ Startup Error ⎯⎯⎯⎯⎯⎯⎯⎯ E…
+   npx vitest run --project component
+   src/shared/design-system/components/feedback/Alert/Alert.component.test.tsx
+   ⎯⎯⎯⎯⎯⎯⎯ Startup Error ⎯⎯⎯⎯⎯⎯⎯⎯
+   Error: No projects matched the filter "component".
+       at Vitest._attachProjectServers 
+   (file:///C:/dev/masaha/app-design/node_modules/vitest/dist/chunks/index.C-uw7tH9.js:20615:22)
+       at Vitest._start 
+   (file:///C:/dev/masaha/app-design/node_modules/vitest/dist/chunks/index.C-uw7tH9.js:20470:3)
+       at createVitest 
+   (file:///C:/dev/masaha/app-design/node_modules/vitest/dist/chunks/cli-api.DL4Bd7Vh.js:29:3)
+       at prepareVitest 
+   (file:///C:/dev/masaha/app-design/node_modules/vitest/dist/chunks/cli-api.DL4Bd7Vh.js:421:14)
+       at startVitest 
+   (file:///C:/dev/masaha/app-design/node_modules/vitest/dist/chunks/cli-api.DL4Bd7Vh.js:340:14)
+       at start 
+   (file:///C:/dev/masaha/app-design/node_modules/vitest/dist/chunks/cac.BLbEtnDd.js:2370:15)
+       at CAC.run 
+   (file:///C:/dev/masaha/app-design/node_modules/vitest/dist/chunks/cac.BLbEtnDd.js:2346:2)
+   Failed with exit code 1
+
+The required repository checks passed. The first focused-test invocation failed only because it was launched from the repository root, where the `component` Vitest project is not configured; I’m rerunning the exact command from `apps/web` as specified.
+
+ $ Shell Run Alert test from web workspace 7 lines…                                               7s
+   Push-Location apps/web; try { npx vitest run --project component
+   src/shared/design-system/components/feedback/Alert/Alert.component.test.tsx; exit $LASTEXITCODE }
+   finally { Pop-Location }
+
+ $ Shell Push rebased fix to PR branch 2 lines…
+   git push --force-with-lease origin feat/alert-success
+
+ ✗ Shell Check PR CI and merge status Failed with exit code 8  CodeRabbit    skipping    0   htt… 5s
+   gh pr checks 162; $checks=$LASTEXITCODE; gh pr view 162 --json
+   headRefOid,mergeStateStatus,statusCheckRollup --jq
+   '{headRefOid,mergeStateStatus,statusCheckRollup:[.statusCheckRollup[]|{name,status,conclusion}]}'
+   ; exit $checks
+   CodeRabbit      skipping        0       https://coderabbit.ai?utm_source=cr_app&utm_medium=github
+          
+   build   pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46153289096/job/141004366448       
+   check:classes   pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46153289096/job/141004366488       
+   check:conflicts pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46153289096/job/141004366397       
+   check:links     pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46153289096/job/141004366429       
+   format:check    pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46153289096/job/141004366490       
+   lint    pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46153289096/job/141004366482       
+   test:api        pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46153289096/job/141004366172       
+   test:component  pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46153289096/job/141004366464       
+   test:unit       pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46153289096/job/141004366537       
+   typecheck       pending 0       
+   https://github.com/Basel-Ghonaim/masaha/actions/runs/46153289096/job/141004366310       
+   {"headRefOid":"20ba5ecc5999679726818361a9ed7e46c05ed5c1","mergeStateStatus":"UNSTABLE","statusChe
+   ckRollup":[{"conclusion":"","name":"lint","status":"IN_PROGRESS"},{"conclusion":"","name":"format
+   :check","status":"IN_PROGRESS"},{"conclusion":"","name":"typecheck","status":"IN_PROGRESS"},{"con
+   clusion":"","name":"test:unit","status":"IN_PROGRESS"},{"conclusion":"","name":"test:component","
+   status":"IN_PROGRESS"},{"conclusion":"","name":"check:classes","status":"IN_PROGRESS"},{"conclusi
+   on":"","name":"check:links","status":"IN_PROGRESS"},{"conclusion":"","name":"check:conflicts","st
+   atus":"IN_PROGRESS"},{"conclusion":"","name":"build","status":"IN_PROGRESS"},{"conclusion":"","na
+   me":"test:api","status":"IN_PROGRESS"},{"conclusion":"SKIPPED","name":"CodeRabbit","status":"COMP
+   LETED"}]}
+   Failed with exit code 8
+
+ $ Shell Inspect PR check states 1 line…
+   gh pr checks 162 --json name,state,bucket
+
+ $ Shell Poll PR checks after two minutes 1 line…                                              2m 1s
+   Start-Sleep -Seconds 120; gh pr checks 162 --json name,state,bucket
+
+ $ Shell Poll PR checks after two minutes 1 line…                                              2m 1s
+   Start-Sleep -Seconds 120; gh pr checks 162 --json name,state,bucket
+
+ $ Shell Poll PR checks after two minutes 1 line…                                              2m 2s
+   Start-Sleep -Seconds 120; gh pr checks 162 --json name,state,bucket
+
+ $ Shell Poll PR checks after two minutes 1 line…                                              2m 1s
+   Start-Sleep -Seconds 120; gh pr checks 162 --json name,state,bucket
+
+ $ Shell Poll PR checks after two minutes 1 line…                                              2m 7s
+   Start-Sleep -Seconds 120; gh pr checks 162 --json name,state,bucket
+
+ $ Shell Confirm all PR checks and clean merge state 12 lines…
+   gh pr checks 162; $checks=$LASTEXITCODE; gh pr view 162 --json headRefOid,mergeStateStatus --jq
+   '{headRefOid,mergeStateStatus}'; exit $checks
+
+CI is green on the pushed head and GitHub reports `CLEAN`. I’m detaching the worktree to `origin/main`, then I’ll append the required Fix round evidence with the final SHAs and scoped diff.
+
+ $ Shell Return worktree to origin main 2 lines…
+   git switch --detach origin/main; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git status
+   --short --branch
+
+ ● Edit  Edit C:\dev\masaha\workspace\TASKS\FINDING_230\4_REPORT.md (+41)
+
+ $ Shell Verify final SHAs and clean worktree 3 lines…
+   git rev-parse feat/alert-success~1; git rev-parse feat/alert-success; git status --short
+   --branch; git diff --check origin/main..feat/alert-success
+
+ ● Edit  Edit C:\dev\masaha\workspace\TASKS\FINDING_230\4_REPORT.md (+1 -1)
+
+ MD Read C:\dev\masaha\workspace\TASKS\FINDING_230\4_REPORT.md L70:end (38 lines read)
+
+Updated PR #162’s Arabic and English Alert captions to include success, squashed the fix into commit 1, and pushed with `--force-with-lease`.
+
+All required local checks and GitHub CI passed; PR status is `CLEAN`. Worktree is detached at `origin/main`, and the Fix round was appended to `C:\dev\masaha\workspace\TASKS\FINDING_230\4_REPORT.md`.
+
+
+
+Changes    +471 -17
+AI Credits 25.32 (1h 45m 50s)
+Tokens     ↑ 13.1m (12.5m cached, 405.9k written) • ↓ 39.3k (18.5k reasoning)
+Resume     copilot --resume=3b9cf864-9226-4589-aeb8-ffa9cdb0c178

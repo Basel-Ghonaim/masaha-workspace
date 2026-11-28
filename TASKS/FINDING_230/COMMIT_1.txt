@@ -1,0 +1,5 @@
+feat(design-system): add a success alert
+
+The design system's Alert had info, warning and destructive variants
+only, so a success notice had to fake one. Success takes the success
+tokens and a tick, and is announced politely, as info and warning are.

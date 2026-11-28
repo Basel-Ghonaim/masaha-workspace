@@ -1,0 +1,7 @@
+fix(api): retry the deploy's database connection
+
+The production deploy runs the migrations once, so a moment when the
+database cannot be reached fails the whole deploy, even for a docs-only
+change. A connection failure (P1001 or P1002) is now retried, four
+attempts in all with waits of 5, 10 and 20 seconds; any other failure
+still fails the deploy at once. Prisma's output still reaches the log.
