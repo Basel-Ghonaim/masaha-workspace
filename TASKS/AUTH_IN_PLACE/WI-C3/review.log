@@ -1,0 +1,22 @@
+Warning: this sign-in can end at any time from now until 2026-11-29. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+PR #164 is **mergeable after a fix round**: the code is sound, and the only failure is three commit subjects over the 50-character limit. CI is green on head `785570ad` and GitHub shows it `CLEAN`. The review is in `C:\dev\masaha\workspace\TASKS\AUTH_IN_PLACE\WI-C3\6_REVIEW.md`. I changed nothing in the repository.
+
+**The failure (R12):**
+- `526de738` "feat(auth): draw the brand band behind the focus shell" is 54 characters.
+- `4e42135c` "refactor(auth): share the sign-in views by their ways" is 54.
+- `ed64b449` "feat(auth): give the pages the overlay's arrangement" is 52, and it is also the PR title.
+
+Every one of the last 150 subjects on `main` is 50 or under. The fix is to reword those three (shorter subjects are suggested in the review), force-push, retitle the PR and wait for CI again.
+
+**The other eleven requirements pass:**
+- **The band and the role:** the band covers all five pages, and the gradient stops match the approved ones.
+- **The shared views:** one set serves the pages and the overlay. The overlay behaves as before, and `next` still goes only through the existing safe path, so there is no new redirect.
+- **Finding 236:** the report's claim holds. The old forgot card never moved the focus after a step change either, so this PR didn't make it worse.
+- **Tests:** I traced three of the report's breaks by reading the tests, and each one would make its test fail.
+
+**Outside the requirements:**
+- **Small:** the error page that shows on a failed load or offline has no card. On a short desktop screen its title and text would land on the band, which breaks foundation's "no text on a brand surface" rule. The fix is to give that page a card in the focus shell, or record a finding.
+- **Nit:** in the overlay, Google's refusal button is now also disabled while a request is under way. It was already blocked then, so nothing changes for the user.
+- **Nit:** the forgot page's first frame can show the wrong title before it corrects itself.
+
+I couldn't open a browser, run axe or run the tests, because the review was read-only. The band's sizes, the visual checks and the 60 screenshots are the report's claims, not mine.

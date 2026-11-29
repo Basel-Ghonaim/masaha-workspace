@@ -2114,3 +2114,175 @@
 2026-11-26 07:37:54  b2      END    slot-1 exit 0 after 16 s, free 6815720 KB  npm run build
 2026-11-26 07:37:55  b2      GRANT  slot-1 free 6820524 KB (single)  npm run check:build  (cwd C:\dev\masaha\app)
 2026-11-26 07:37:58  b2      END    slot-1 exit 0 after 2 s, free 6830216 KB  npm run check:build
+2026-11-29 08:55:12  c3      WAIT   memory 3647964 KB < 4 GB (try 1)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 08:57:13  c3      WAIT   memory 3494652 KB < 4 GB (try 2)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 08:59:14  c3      WAIT   memory 3050032 KB < 4 GB (try 3)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:01:15  c3      WAIT   memory 3066668 KB < 4 GB (try 4)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:03:16  c3      WAIT   memory 3091740 KB < 4 GB (try 5)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:05:17  c3      WAIT   memory 3261656 KB < 4 GB (try 6)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:07:18  c3      WAIT   memory 3121620 KB < 4 GB (try 7)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:09:19  c3      WAIT   memory 3153520 KB < 4 GB (try 8)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:11:20  c3      WAIT   memory 3429632 KB < 4 GB (try 9)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:13:21  c3      WAIT   memory 3344740 KB < 4 GB (try 10)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:15:22  c3      WAIT   memory 3405260 KB < 4 GB (try 11)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:17:23  c3      WAIT   memory 3318616 KB < 4 GB (try 12)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:19:24  c3      WAIT   memory 3224180 KB < 4 GB (try 13)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:21:25  c3      WAIT   memory 3307880 KB < 4 GB (try 14)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:23:27  c3      WAIT   memory 3350540 KB < 4 GB (try 15)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:25:28  c3      WAIT   memory 3572516 KB < 4 GB (try 16)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:27:29  c3      WAIT   memory 3354572 KB < 4 GB (try 17)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:29:30  c3      WAIT   memory 3167632 KB < 4 GB (try 18)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:31:31  c3      WAIT   memory 3615992 KB < 4 GB (try 19)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:33:32  c3      WAIT   memory 3625816 KB < 4 GB (try 20)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:35:33  c3      WAIT   memory 3721800 KB < 4 GB (try 21)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:37:34  c3      WAIT   memory 3826032 KB < 4 GB (try 22)  npx vitest run --project unit apps/web/src/shared/design-system/tokens
+2026-11-29 09:44:27  c3      GRANT  slot-1 free 6647332 KB (single)  npx vitest run --project unit apps/web/src/shared/design-system/tokens apps/web/src/pages/site/auth/views  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:44:29  c3      END    slot-1 exit 1 after 2 s, free 6615676 KB  npx vitest run --project unit apps/web/src/shared/design-system/tokens apps/web/src/pages/site/auth/views
+2026-11-29 09:44:34  c3      GRANT  slot-1 free 6620404 KB (single)  npm run test:unit -w @masaha/web -- src/shared/design-system/tokens src/pages/site/auth/views  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:44:40  c3      END    slot-1 exit 1 after 6 s, free 6580364 KB  npm run test:unit -w @masaha/web -- src/shared/design-system/tokens src/pages/site/auth/views
+2026-11-29 09:44:44  c3      GRANT  slot-1 free 6550112 KB (single)  npm run test:unit -w @masaha/web -- src/shared/design-system/tokens src/pages/site/auth/views  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:44:50  c3      END    slot-1 exit 1 after 5 s, free 6552456 KB  npm run test:unit -w @masaha/web -- src/shared/design-system/tokens src/pages/site/auth/views
+2026-11-29 09:45:00  c3      GRANT  slot-1 free 6487444 KB (single)  npm run test:unit -w @masaha/web -- src/shared/design-system/tokens src/pages/site/auth/views  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:45:06  c3      END    slot-1 exit 0 after 5 s, free 6448720 KB  npm run test:unit -w @masaha/web -- src/shared/design-system/tokens src/pages/site/auth/views
+2026-11-29 09:45:21  c3      GRANT  slot-1 free 6484496 KB (single)  npm run test:unit -w @masaha/web -- src/shared/design-system/tokens  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:45:23  c3      END    slot-1 exit 1 after 2 s, free 6483156 KB  npm run test:unit -w @masaha/web -- src/shared/design-system/tokens
+2026-11-29 09:45:25  c3      GRANT  slot-1 free 6479496 KB (single)  npm run test:unit -w @masaha/web -- src/shared/design-system/tokens  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:45:27  c3      END    slot-1 exit 1 after 2 s, free 6482220 KB  npm run test:unit -w @masaha/web -- src/shared/design-system/tokens
+2026-11-29 09:45:28  c3      GRANT  slot-1 free 6479340 KB (single)  npm run test:unit -w @masaha/web -- src/pages/site/auth/views  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:45:33  c3      END    slot-1 exit 1 after 5 s, free 6463284 KB  npm run test:unit -w @masaha/web -- src/pages/site/auth/views
+2026-11-29 09:45:35  c3      GRANT  slot-1 free 6466048 KB (single)  npm run test:unit -w @masaha/web -- src/pages/site/auth/views  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:45:40  c3      END    slot-1 exit 1 after 5 s, free 6469904 KB  npm run test:unit -w @masaha/web -- src/pages/site/auth/views
+2026-11-29 09:45:48  c3      GRANT  slot-1 free 6422488 KB (single)  npm run test:unit -w @masaha/web -- src/shared/design-system/tokens  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:45:50  c3      END    slot-1 exit 1 after 2 s, free 6424448 KB  npm run test:unit -w @masaha/web -- src/shared/design-system/tokens
+2026-11-29 09:45:51  c3      GRANT  slot-1 free 6420512 KB (single)  npm run test:unit -w @masaha/web -- src/shared/design-system/tokens  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:45:54  c3      END    slot-1 exit 1 after 2 s, free 6430552 KB  npm run test:unit -w @masaha/web -- src/shared/design-system/tokens
+2026-11-29 09:45:55  c3      GRANT  slot-1 free 6431652 KB (single)  npm run test:unit -w @masaha/web -- src/pages/site/auth/views  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:46:00  c3      END    slot-1 exit 1 after 5 s, free 6406656 KB  npm run test:unit -w @masaha/web -- src/pages/site/auth/views
+2026-11-29 09:46:01  c3      GRANT  slot-1 free 6404072 KB (single)  npm run test:unit -w @masaha/web -- src/pages/site/auth/views  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:46:07  c3      END    slot-1 exit 1 after 5 s, free 6452796 KB  npm run test:unit -w @masaha/web -- src/pages/site/auth/views
+2026-11-29 09:46:14  c3      GRANT  slot-1 free 6410140 KB (single)  npm run test:unit -w @masaha/web -- src/shared/design-system/tokens  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:46:16  c3      END    slot-1 exit 1 after 2 s, free 6406064 KB  npm run test:unit -w @masaha/web -- src/shared/design-system/tokens
+2026-11-29 09:46:17  c3      GRANT  slot-1 free 6413620 KB (single)  npm run typecheck  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:46:52  c3      END    slot-1 exit 0 after 35 s, free 6182628 KB  npm run typecheck
+2026-11-29 09:46:56  c3      GRANT  slot-1 free 6184556 KB (single)  npm run typecheck  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:47:29  c3      END    slot-1 exit 0 after 33 s, free 6204948 KB  npm run typecheck
+2026-11-29 09:47:35  c3      GRANT  slot-1 free 6201116 KB (single)  npm run test:component -w @masaha/web -- src/pages/site/auth src/features/auth/components  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:48:19  c3      END    slot-1 exit 1 after 44 s, free 6163624 KB  npm run test:component -w @masaha/web -- src/pages/site/auth src/features/auth/components
+2026-11-29 09:48:39  c3      GRANT  slot-1 free 6136004 KB (single)  npm run test:component -w @masaha/web -- src/pages/site/auth/authPages  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:48:56  c3      END    slot-1 exit 0 after 16 s, free 6228452 KB  npm run test:component -w @masaha/web -- src/pages/site/auth/authPages
+2026-11-29 09:49:08  c3      GRANT  slot-1 free 5242812 KB (single)  npm run test:component -w @masaha/web -- src/pages/site/auth/authPages  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:49:27  c3      END    slot-1 exit 1 after 18 s, free 4671276 KB  npm run test:component -w @masaha/web -- src/pages/site/auth/authPages
+2026-11-29 09:49:28  c3      GRANT  slot-1 free 4623220 KB (single)  npm run test:component -w @masaha/web -- src/pages/site/auth/authPages src/features/auth/components/sign-in src/pages/site/auth/in-place  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:50:11  c3      END    slot-1 exit 1 after 42 s, free 4669316 KB  npm run test:component -w @masaha/web -- src/pages/site/auth/authPages src/features/auth/components/sign-in src/pages/site/auth/in-place
+2026-11-29 09:50:12  c3      GRANT  slot-1 free 4702040 KB (single)  npm run test:component -w @masaha/web -- src/pages/site/auth/authPages  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:50:30  c3      END    slot-1 exit 1 after 17 s, free 4689692 KB  npm run test:component -w @masaha/web -- src/pages/site/auth/authPages
+2026-11-29 09:50:31  c3      GRANT  slot-1 free 4700220 KB (single)  npm run test:component -w @masaha/web -- src/pages/site/auth/authPages  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:50:48  c3      END    slot-1 exit 1 after 16 s, free 4910580 KB  npm run test:component -w @masaha/web -- src/pages/site/auth/authPages
+2026-11-29 09:50:49  c3      GRANT  slot-1 free 4910356 KB (single)  npm run test:component -w @masaha/web -- src/pages/site/auth/authPages  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:51:07  c3      END    slot-1 exit 1 after 17 s, free 4688800 KB  npm run test:component -w @masaha/web -- src/pages/site/auth/authPages
+2026-11-29 09:51:18  c3      GRANT  slot-1 free 4453176 KB (single)  npm run test:component -w @masaha/web -- src/pages/site/auth/authPages  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:51:36  c3      END    slot-1 exit 1 after 17 s, free 4952560 KB  npm run test:component -w @masaha/web -- src/pages/site/auth/authPages
+2026-11-29 09:51:37  c3      GRANT  slot-1 free 4939916 KB (single)  npm run test:component -w @masaha/web -- src/pages/site/auth/authPages  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:51:55  c3      END    slot-1 exit 1 after 17 s, free 5033356 KB  npm run test:component -w @masaha/web -- src/pages/site/auth/authPages
+2026-11-29 09:51:56  c3      GRANT  slot-1 free 5032772 KB (single)  npm run test:component -w @masaha/web -- src/pages/site/auth/forgotPasswordPage  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:52:08  c3      END    slot-1 exit 1 after 11 s, free 4640240 KB  npm run test:component -w @masaha/web -- src/pages/site/auth/forgotPasswordPage
+2026-11-29 09:52:09  c3      GRANT  slot-1 free 4657944 KB (single)  npm run test:component -w @masaha/web -- src/features/auth/components/forgot-password  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:52:18  c3      END    slot-1 exit 1 after 8 s, free 4224992 KB  npm run test:component -w @masaha/web -- src/features/auth/components/forgot-password
+2026-11-29 09:52:20  c3      WAIT   memory 4076884 KB < 4 GB (try 1)  npm run test:component -w @masaha/web -- src/features/auth/components/forgot-password
+2026-11-29 09:54:21  c3      GRANT  slot-1 free 4213500 KB (single)  npm run test:component -w @masaha/web -- src/features/auth/components/forgot-password  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:54:30  c3      END    slot-1 exit 1 after 9 s, free 4013796 KB  npm run test:component -w @masaha/web -- src/features/auth/components/forgot-password
+2026-11-29 09:54:38  c3      WAIT   memory 4149488 KB < 4 GB (try 1)  npm run test:component -w @masaha/web -- src/pages/site/auth/forgotPasswordPage
+2026-11-29 09:56:39  c3      GRANT  slot-1 free 4195976 KB (single)  npm run test:component -w @masaha/web -- src/pages/site/auth/forgotPasswordPage  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:56:53  c3      END    slot-1 exit 1 after 14 s, free 4242732 KB  npm run test:component -w @masaha/web -- src/pages/site/auth/forgotPasswordPage
+2026-11-29 09:57:28  c3      GRANT  slot-1 free 4300004 KB (single)  npm run lint  (cwd C:\dev\masaha\app-design)
+2026-11-29 09:59:48  c3      END    slot-1 exit 0 after 139 s, free 5198036 KB  npm run lint
+2026-11-29 09:59:54  c3      GRANT  slot-1 free 5208872 KB (single)  npm run test:unit  (cwd C:\dev\masaha\app-design)
+2026-11-29 10:00:45  c3      END    slot-1 exit 0 after 51 s, free 5515968 KB  npm run test:unit
+2026-11-29 10:00:47  c3      GRANT  slot-1 free 5511108 KB (single)  npm run test:component  (cwd C:\dev\masaha\app-design)
+2026-11-29 10:09:16  c3      END    slot-1 exit 0 after 509 s, free 5542040 KB  npm run test:component
+2026-11-29 10:09:22  c3      GRANT  slot-1 free 5577148 KB (single)  npm run build  (cwd C:\dev\masaha\app-design)
+2026-11-29 10:09:35  c3      END    slot-1 exit 0 after 13 s, free 5625600 KB  npm run build
+2026-11-29 10:09:36  c3      GRANT  slot-1 free 5624804 KB (single)  npm run check:build  (cwd C:\dev\masaha\app-design)
+2026-11-29 10:09:39  c3      END    slot-1 exit 0 after 2 s, free 5633908 KB  npm run check:build
+2026-11-29 10:11:15  c3      GRANT  slot-1 free 4878836 KB (single)  npm run typecheck -w @masaha/web  (cwd C:\dev\masaha\app-design)
+2026-11-29 10:11:40  c3      END    slot-1 exit 0 after 24 s, free 4935268 KB  npm run typecheck -w @masaha/web
+2026-11-29 10:13:48  c3      WAIT   memory 2464408 KB < 4 GB (try 1)  node C:/Users/basel/AppData/Local/Temp/claude/afc2afa6382240de/10a76a30-17c8-4966-b0f1-d02d1a62b8ba/scratchpad/c3shots.mjs matrix
+2026-11-29 10:15:49  c3      WAIT   memory 2137276 KB < 4 GB (try 2)  node C:/Users/basel/AppData/Local/Temp/claude/afc2afa6382240de/10a76a30-17c8-4966-b0f1-d02d1a62b8ba/scratchpad/c3shots.mjs matrix
+2026-11-29 10:17:50  c3      WAIT   memory 2229344 KB < 4 GB (try 3)  node C:/Users/basel/AppData/Local/Temp/claude/afc2afa6382240de/10a76a30-17c8-4966-b0f1-d02d1a62b8ba/scratchpad/c3shots.mjs matrix
+2026-11-29 10:19:51  c3      WAIT   memory 2052160 KB < 4 GB (try 4)  node C:/Users/basel/AppData/Local/Temp/claude/afc2afa6382240de/10a76a30-17c8-4966-b0f1-d02d1a62b8ba/scratchpad/c3shots.mjs matrix
+2026-11-29 10:21:52  c3      WAIT   memory 1076648 KB < 4 GB (try 5)  node C:/Users/basel/AppData/Local/Temp/claude/afc2afa6382240de/10a76a30-17c8-4966-b0f1-d02d1a62b8ba/scratchpad/c3shots.mjs matrix
+2026-11-29 10:23:53  c3      WAIT   memory 1828764 KB < 4 GB (try 6)  node C:/Users/basel/AppData/Local/Temp/claude/afc2afa6382240de/10a76a30-17c8-4966-b0f1-d02d1a62b8ba/scratchpad/c3shots.mjs matrix
+2026-11-29 10:25:55  c3      WAIT   memory 2451312 KB < 4 GB (try 7)  node C:/Users/basel/AppData/Local/Temp/claude/afc2afa6382240de/10a76a30-17c8-4966-b0f1-d02d1a62b8ba/scratchpad/c3shots.mjs matrix
+2026-11-29 10:27:56  c3      GRANT  slot-1 free 6073720 KB (single)  node C:/Users/basel/AppData/Local/Temp/claude/afc2afa6382240de/10a76a30-17c8-4966-b0f1-d02d1a62b8ba/scratchpad/c3shots.mjs matrix  (cwd C:\dev\masaha\app-design)
+2026-11-29 10:32:13  c3      END    slot-1 exit 0 after 257 s, free 6163276 KB  node C:/Users/basel/AppData/Local/Temp/claude/afc2afa6382240de/10a76a30-17c8-4966-b0f1-d02d1a62b8ba/scratchpad/c3shots.mjs matrix
+2026-11-29 10:32:30  c3      GRANT  slot-1 free 5480404 KB (single)  node C:/Users/basel/AppData/Local/Temp/claude/afc2afa6382240de/10a76a30-17c8-4966-b0f1-d02d1a62b8ba/scratchpad/c3shots.mjs flows  (cwd C:\dev\masaha\app-design)
+2026-11-29 10:33:13  c3      END    slot-1 exit 0 after 43 s, free 5634748 KB  node C:/Users/basel/AppData/Local/Temp/claude/afc2afa6382240de/10a76a30-17c8-4966-b0f1-d02d1a62b8ba/scratchpad/c3shots.mjs flows
+2026-11-29 10:34:01  c3      GRANT  slot-1 free 6528760 KB (single)  npm run typecheck -w @masaha/web  (cwd C:\dev\masaha\app-design)
+2026-11-29 10:34:22  c3      END    slot-1 exit 0 after 21 s, free 6634004 KB  npm run typecheck -w @masaha/web
+2026-11-29 10:34:23  c3      GRANT  slot-1 free 6629168 KB (single)  npx eslint apps/web/src  (cwd C:\dev\masaha\app-design)
+2026-11-29 10:35:53  c3      END    slot-1 exit 0 after 89 s, free 6739320 KB  npx eslint apps/web/src
+2026-11-29 10:35:54  c3      GRANT  slot-1 free 6721192 KB (single)  npm run typecheck -w @masaha/web  (cwd C:\dev\masaha\app-design)
+2026-11-29 10:36:15  c3      END    slot-1 exit 0 after 21 s, free 6732444 KB  npm run typecheck -w @masaha/web
+2026-11-29 10:36:16  c3      GRANT  slot-1 free 6723936 KB (single)  npx eslint apps/web/src  (cwd C:\dev\masaha\app-design)
+2026-11-29 10:37:45  c3      END    slot-1 exit 0 after 88 s, free 6732104 KB  npx eslint apps/web/src
+2026-11-29 10:37:46  c3      GRANT  slot-1 free 6735244 KB (single)  npm run typecheck -w @masaha/web  (cwd C:\dev\masaha\app-design)
+2026-11-29 10:38:07  c3      END    slot-1 exit 0 after 20 s, free 6714504 KB  npm run typecheck -w @masaha/web
+2026-11-29 10:38:08  c3      GRANT  slot-1 free 6680696 KB (single)  npx eslint apps/web/src  (cwd C:\dev\masaha\app-design)
+2026-11-29 10:39:46  c3      END    slot-1 exit 0 after 97 s, free 6014448 KB  npx eslint apps/web/src
+2026-11-29 10:39:47  c3      GRANT  slot-1 free 6001652 KB (single)  npm run typecheck -w @masaha/web  (cwd C:\dev\masaha\app-design)
+2026-11-29 10:40:09  c3      END    slot-1 exit 0 after 21 s, free 6082364 KB  npm run typecheck -w @masaha/web
+2026-11-29 10:40:10  c3      GRANT  slot-1 free 6064252 KB (single)  npx eslint apps/web/src  (cwd C:\dev\masaha\app-design)
+2026-11-29 10:41:48  c3      END    slot-1 exit 0 after 98 s, free 6520564 KB  npx eslint apps/web/src
+2026-11-29 12:52:20  c3      GRANT  slot-1 free 4812760 KB (single)  npm run test:component -w @masaha/web -- src/pages/site/shell/focusRouteError  (cwd C:\dev\masaha\app-design)
+2026-11-29 12:52:30  c3      END    slot-1 exit 0 after 9 s, free 4754636 KB  npm run test:component -w @masaha/web -- src/pages/site/shell/focusRouteError
+2026-11-29 12:52:37  c3      GRANT  slot-1 free 4796668 KB (single)  npm run test:component -w @masaha/web -- src/pages/site/shell/focusRouteError  (cwd C:\dev\masaha\app-design)
+2026-11-29 12:52:45  c3      END    slot-1 exit 1 after 8 s, free 4818924 KB  npm run test:component -w @masaha/web -- src/pages/site/shell/focusRouteError
+2026-11-29 12:53:36  c3      WAIT   memory 3882220 KB < 4 GB (try 1)  npm run test:component -w @masaha/web -- src/features/auth/components/forgot-password
+2026-11-29 12:55:37  c3      WAIT   memory 2702016 KB < 4 GB (try 2)  npm run test:component -w @masaha/web -- src/features/auth/components/forgot-password
+2026-11-29 12:57:38  c3      WAIT   memory 2220840 KB < 4 GB (try 3)  npm run test:component -w @masaha/web -- src/features/auth/components/forgot-password
+2026-11-29 12:59:39  c3      WAIT   memory 2791876 KB < 4 GB (try 4)  npm run test:component -w @masaha/web -- src/features/auth/components/forgot-password
+2026-11-29 13:01:40  c3      WAIT   memory 3734996 KB < 4 GB (try 5)  npm run test:component -w @masaha/web -- src/features/auth/components/forgot-password
+2026-11-29 13:03:41  c3      GRANT  slot-1 free 4237892 KB (single)  npm run test:component -w @masaha/web -- src/features/auth/components/forgot-password  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:03:49  c3      END    slot-1 exit 1 after 8 s, free 4292816 KB  npm run test:component -w @masaha/web -- src/features/auth/components/forgot-password
+2026-11-29 13:04:16  c3      GRANT  slot-1 free 4268016 KB (single)  npm run test:component -w @masaha/web -- src/features/auth/components/forgot-password  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:04:24  c3      END    slot-1 exit 0 after 8 s, free 4285680 KB  npm run test:component -w @masaha/web -- src/features/auth/components/forgot-password
+2026-11-29 13:04:31  c3      GRANT  slot-1 free 4287600 KB (single)  npm run test:component -w @masaha/web -- src/features/auth/components/forgot-password  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:04:39  c3      END    slot-1 exit 1 after 7 s, free 4211340 KB  npm run test:component -w @masaha/web -- src/features/auth/components/forgot-password
+2026-11-29 13:05:01  c3      GRANT  slot-1 free 4216764 KB (single)  npm run typecheck -w @masaha/web  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:05:23  c3      END    slot-1 exit 0 after 22 s, free 4493936 KB  npm run typecheck -w @masaha/web
+2026-11-29 13:05:24  c3      GRANT  slot-1 free 4487860 KB (single)  npx eslint apps/web/src  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:06:55  c3      END    slot-1 exit 0 after 90 s, free 5318872 KB  npx eslint apps/web/src
+2026-11-29 13:06:56  c3      GRANT  slot-1 free 5302244 KB (single)  npm run typecheck -w @masaha/web  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:07:16  c3      END    slot-1 exit 0 after 20 s, free 5264728 KB  npm run typecheck -w @masaha/web
+2026-11-29 13:07:17  c3      GRANT  slot-1 free 5270576 KB (single)  npx eslint apps/web/src  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:08:46  c3      END    slot-1 exit 0 after 88 s, free 5384776 KB  npx eslint apps/web/src
+2026-11-29 13:08:47  c3      GRANT  slot-1 free 5379384 KB (single)  npm run typecheck -w @masaha/web  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:09:08  c3      END    slot-1 exit 0 after 21 s, free 5314668 KB  npm run typecheck -w @masaha/web
+2026-11-29 13:09:09  c3      GRANT  slot-1 free 5304380 KB (single)  npx eslint apps/web/src  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:10:41  c3      END    slot-1 exit 0 after 91 s, free 5569808 KB  npx eslint apps/web/src
+2026-11-29 13:10:42  c3      GRANT  slot-1 free 5542208 KB (single)  npm run typecheck -w @masaha/web  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:11:04  c3      END    slot-1 exit 0 after 21 s, free 5563132 KB  npm run typecheck -w @masaha/web
+2026-11-29 13:11:05  c3      GRANT  slot-1 free 5568464 KB (single)  npx eslint apps/web/src  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:12:36  c3      END    slot-1 exit 0 after 90 s, free 5653152 KB  npx eslint apps/web/src
+2026-11-29 13:12:37  c3      GRANT  slot-1 free 5642676 KB (single)  npm run typecheck -w @masaha/web  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:12:58  c3      END    slot-1 exit 0 after 21 s, free 5568272 KB  npm run typecheck -w @masaha/web
+2026-11-29 13:12:59  c3      GRANT  slot-1 free 5557892 KB (single)  npx eslint apps/web/src  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:14:27  c3      END    slot-1 exit 0 after 88 s, free 5735360 KB  npx eslint apps/web/src
+2026-11-29 13:14:28  c3      GRANT  slot-1 free 5716832 KB (single)  npm run typecheck -w @masaha/web  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:14:49  c3      END    slot-1 exit 0 after 20 s, free 5754472 KB  npm run typecheck -w @masaha/web
+2026-11-29 13:14:50  c3      GRANT  slot-1 free 5758364 KB (single)  npx eslint apps/web/src  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:16:21  c3      END    slot-1 exit 0 after 90 s, free 5723388 KB  npx eslint apps/web/src
+2026-11-29 13:17:05  c3      GRANT  slot-1 free 5738616 KB (single)  npm run lint  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:19:19  c3      END    slot-1 exit 0 after 134 s, free 5756192 KB  npm run lint
+2026-11-29 13:19:21  c3      GRANT  slot-1 free 5750020 KB (single)  npm run typecheck  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:19:57  c3      END    slot-1 exit 0 after 36 s, free 6072332 KB  npm run typecheck
+2026-11-29 13:20:08  c3      GRANT  slot-1 free 6026108 KB (single)  npm run test:unit  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:20:58  c3      END    slot-1 exit 0 after 50 s, free 5957788 KB  npm run test:unit
+2026-11-29 13:21:02  c3      GRANT  slot-1 free 5948544 KB (single)  npm run test:component  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:29:29  c3      END    slot-1 exit 0 after 506 s, free 4352820 KB  npm run test:component
+2026-11-29 13:29:35  c3      GRANT  slot-1 free 4461104 KB (single)  npm run build  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:29:50  c3      END    slot-1 exit 0 after 14 s, free 4688728 KB  npm run build
+2026-11-29 13:29:51  c3      GRANT  slot-1 free 4681776 KB (single)  npm run check:build  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:29:54  c3      END    slot-1 exit 0 after 2 s, free 4706320 KB  npm run check:build
+2026-11-29 13:30:13  c3      GRANT  slot-1 free 4476064 KB (single)  node C:/Users/basel/AppData/Local/Temp/claude/afc2afa6382240de/10a76a30-17c8-4966-b0f1-d02d1a62b8ba/scratchpad/c3shots.mjs error  (cwd C:\dev\masaha\app-design)
+2026-11-29 13:30:19  c3      END    slot-1 exit 0 after 6 s, free 4297992 KB  node C:/Users/basel/AppData/Local/Temp/claude/afc2afa6382240de/10a76a30-17c8-4966-b0f1-d02d1a62b8ba/scratchpad/c3shots.mjs error

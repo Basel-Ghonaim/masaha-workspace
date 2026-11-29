@@ -50,3 +50,9 @@
   `WI-C2\2b_SUPERVISOR_REVIEW.md`).
 - **2026-11-24 — #155 merged** (the owner tested it locally, then «تمام»; pinned to f2b8dff6). WI-C2's phase 2 resumed.
 - **2026-11-25 — #157 merged** (the owner's word after his own look on 5323; pinned to ad0ba75e). `main` = 95c33fe9.
+- **2026-11-29 — P3 done (A20) and WI-C3's decisions approved** (the owner: «موافق على كل شيء», with one change:
+  **the executor's effort is medium, not high**). The nine items as recommended in `WI-C3\0_DECISIONS.md`: the band
+  on every `FocusLayout` page, under the header; desktop ≈ 300 px with the card anchored in it, a shorter band on
+  phones; a `brand-surface` role; the pages take the overlay's arrangement (234); `/forgot-password` on
+  `ForgotPasswordSteps` (233); nothing else changes; the picture into masaha-prototype first; Claude Code (Opus,
+  **medium**), two phases, in `app-design`, one targeted Claude review (medium).

@@ -42,6 +42,8 @@ that lived in Claude's private memory are in §8 — this file, the repository a
 
 ## 2. State (2026-11-28)
 
+**Update 2026-11-29:** **`main` = `bd686332`** (#164). No open PR, no worker running; `app` on `main`, `app-design` detached at it. **The auth-in-place track is complete:** P3 (the owner's A20: today's card over a berry → plum band under the header; picture in masaha-prototype `29de366`) and **WI-C3 #164** (the band on every `FocusLayout` page, the `brand-surface` role, the pages on the overlay's views, findings 233 / 234 resolved, 235 / 236 recorded; Claude Code Opus medium; one targeted review, one fix round), CI and Vercel green. Next: the owner's choice (the brand surfaces — the home's opening can take `brand-surface`; findings 221, 231, 235, 236; the leftovers below). The P3 canvas on claude.ai (`https://claude.ai/artifact/X1g7nwB6Xah2r94VbTLdb9`) is kept until the owner's word; saved in `DESIGN\AUTH\p3\`.
+
 **Update 2026-11-28 (Saturday, free executors only):** **`main` = `5ead7e23`** (#163). No open PR, no worker running;
 `app` on `main`, `app-design` detached at it, both clean. The owner's Redeploy fixed 6b75df3b's failure (09:29 UTC).
 Merged today, CI and Vercel green: **#162** FINDING_230 (`Alert` `success` variant; the changed notice takes it;

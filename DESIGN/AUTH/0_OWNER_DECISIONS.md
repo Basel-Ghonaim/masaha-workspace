@@ -155,3 +155,17 @@ the original untouched. The critique's confirmed points: `1_CRITIQUE_CHECKED.md`
     without the panel's filling, or a plain focused column — to settle).
   - **The owner's condition:** settle it on every axis first (API, design, React routing and the rest) so nothing is
     regretted later — `TASKS\AUTH_IN_PLACE\1_ANALYSIS.md`. No drawing and no code before that.
+- **A20 — the full pages' background, P3 loop 1 (the owner, 2026-11-29):**
+  - **Why small:** the full `/login` and `/register` pages are no longer the user's main path (sign-in opens over the
+    page, A19), so their look gets one simple touch, not a design round.
+  - **The card stays** (today's card, 448 px); **one effect on the page's background.** This settles A19's "focused
+    page — to settle" and steps back from A1 ("not a card centred in an empty page"), by the owner's own choice.
+  - **Chosen: A — a berry → plum band on the top third**, the card overlapping it (light `spark-600 → spark-800 →
+    spark-900`; dark `spark-800 → spark-900 → spark-950`; the page and card on their usual roles). A18's "auth pages'
+    brand area" is this band.
+  - **Not chosen:** B, a soft berry glow behind the card (removed from the canvas).
+  - **Drawn in Claude Design** (company account): `https://claude.ai/artifact/X1g7nwB6Xah2r94VbTLdb9`; saved
+    locally when P3 ends, then deleted from claude.ai. **Saved locally 2026-11-29** (the owner: keep it on claude.ai
+    for now, so it is not mixed with the company's work later): `DESIGN\AUTH\p3\canvas\` (the canvas's files) and
+    `p3-A-login-1440-{light,dark}-ar.png` (rendered by headless Chrome from the same values). Deleting it from
+    claude.ai waits for the owner's word.
