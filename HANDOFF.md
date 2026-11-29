@@ -42,12 +42,19 @@ that lived in Claude's private memory are in §8 — this file, the repository a
 
 ## 2. State (2026-11-28)
 
-**`main` = `6b75df3b`** (#161). No open PR, no worker running. **Vercel FAILED on 6b75df3b and is not redeployed yet:**
+**Update 2026-11-28 (Saturday, free executors only):** **`main` = `5ead7e23`** (#163). No open PR, no worker running;
+`app` on `main`, `app-design` detached at it, both clean. The owner's Redeploy fixed 6b75df3b's failure (09:29 UTC).
+Merged today, CI and Vercel green: **#162** FINDING_230 (`Alert` `success` variant; the changed notice takes it;
+Copilot, `TASKS\FINDING_230\`) and **#163** DEPLOY_RETRY (`migrateOnDeploy.ts` retries P1001 / P1002, 4 attempts,
+waits 5 / 10 / 20 s; OpenCode's plan, Codex's build — OpenCode's free quota ran out; `TASKS\DEPLOY_RETRY\`). B1, B2
+and finding 230 below are done. **Next (the owner, 2026-11-28): back to the Claude Code work where it stopped on
+Wednesday 2026-11-25** — item B5 (P3 → WI-C3, the brand surfaces, finding 221); confirm with the owner which first.
+Leftovers: the findings index's Resolved group has 232 and 215 out of number order; four old local `backup/*`
+branches (`lane-b/c-pre-join`, `palette-lab-1/3`) — the owner's call.
+
+*(The state as of the morning, kept for the record:)* **`main` = `6b75df3b`** (#161). **Vercel FAILED on 6b75df3b:**
 the build passed, then `apps/api/scripts/migrateOnDeploy.ts` failed with Prisma **P1001, can't reach the Neon database**
-(a connection failure at deploy time, not the PR — #161 is docs only). The live site still serves #160's deployment
-(`ed4d2ee3`, Vercel success); home and `/api/v1/spaces` answer 200. **First:** ask the owner to press **Redeploy** on
-`https://vercel.com/beso10/masaha/EdgsSFnYuC1KufeWK8fPKmhz8DgB` (he is signed in there; the supervisor is not, and the
-`vercel` CLI is refused by Claude Code's auto-mode classifier), then check the status of 6b75df3b.
+(a connection failure at deploy time, not the PR — #161 is docs only).
 
 **The owner's weekly Claude usage was at 92 % on 2026-11-26** (Ultra plan). Spend carefully until it renews: small,
 decided tasks go to **Copilot CLI launched by the supervisor, who only watches** (§4); big design work waits.
@@ -148,8 +155,8 @@ If a worker fails to start, ask the owner to run `claude auth login`.
 
 ## 5. Ledgers
 
-- **Findings:** open 23, 65, 152 (measurements due); 221 (the README's Sea shots); 230, 231 (owner decisions);
-  233, 234 (resolve with WI-C3); 215 resolved by #161, 232 by #160; 229 resolved by #152; 224 by #150; 217, 218, 219, 225, 226, 228 by #149; 220, 222, 223, 227 by #146. The
+- **Findings:** open 23, 65, 152 (measurements due); 221 (the README's Sea shots); 231 (owner decision);
+  233, 234 (resolve with WI-C3); 230 resolved by #162; 215 resolved by #161, 232 by #160; 229 resolved by #152; 224 by #150; 217, 218, 219, 225, 226, 228 by #149; 220, 222, 223, 227 by #146. The
   next free number is **235** (check the index). Nothing is carried to the next PR.
 - **The owner's notes for the refactor:** `REFACTOR_NOTES.md`.
 - **Decisions:** each task's `0_OWNER_DECISIONS.md`; `DESIGN\DECISIONS\` (round 2's settled design decisions — round 3
