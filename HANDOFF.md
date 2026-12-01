@@ -1,8 +1,8 @@
-# Masaha — the main supervisor's handoff (2026-11-28)
+# Masaha — the main supervisor's handoff (2026-12-01)
 
 You are taking over as the owner's **analyst and control room** for Masaha — the **main supervisor**. This file
-supersedes the 2026-11-24 handoff (archived as `_SHARED\HANDOFFS\HANDOFF_2026-11-24_to_11-28.md`: the berry's role,
-sign in where the action is, the berry main action, the first Copilot delegations). **You may not be Claude:** the rules
+supersedes the 2026-11-28 handoff (archived as `_SHARED\HANDOFFS\HANDOFF_2026-11-28_to_12-01.md`: #162–#165,
+the end of the auth-in-place track, the home page's opening). **You may not be Claude:** the rules
 that lived in Claude's private memory are in §8 — this file, the repository and `BOARD.md` are everything you have.
 **Read this file whole, then `BOARD.md` (its top lines are the newest), then the task folders named in §2.**
 
@@ -40,77 +40,54 @@ that lived in Claude's private memory are in §8 — this file, the repository a
   worker's review, fix what he delegated, merge nothing. A worker that asks a question waits for him — you cannot type
   in its window.
 
-## 2. State (2026-11-28)
+## 2. State (2026-12-01)
 
-**Update 2026-11-29:** **`main` = `bd686332`** (#164). No open PR, no worker running; `app` on `main`, `app-design` detached at it. **The auth-in-place track is complete:** P3 (the owner's A20: today's card over a berry → plum band under the header; picture in masaha-prototype `29de366`) and **WI-C3 #164** (the band on every `FocusLayout` page, the `brand-surface` role, the pages on the overlay's views, findings 233 / 234 resolved, 235 / 236 recorded; Claude Code Opus medium; one targeted review, one fix round), CI and Vercel green. Next: the owner's choice (the brand surfaces — the home's opening can take `brand-surface`; findings 221, 231, 235, 236; the leftovers below). The P3 canvas on claude.ai (`https://claude.ai/artifact/X1g7nwB6Xah2r94VbTLdb9`) is kept until the owner's word; saved in `DESIGN\AUTH\p3\`.
+**`main` = `60d85315`** (#165), live in production. No open PR, no worker running, no server running, Docker stopped
+(start it when a database is needed), ports 3320 / 5320 / 3323 / 5323 / 5410 free, no grant slot held. `app` on `main`,
+`app-design` detached at `main`, both clean. masaha-prototype `main` = `9d6ddf1`, pushed, clean. Claude Code's CLI is
+signed in until **2026-12-29**. **The state of #165's CI on `main` is the first line of `BOARD.md`: read it first.**
 
-**Update 2026-11-28 (Saturday, free executors only):** **`main` = `5ead7e23`** (#163). No open PR, no worker running;
-`app` on `main`, `app-design` detached at it, both clean. The owner's Redeploy fixed 6b75df3b's failure (09:29 UTC).
-Merged today, CI and Vercel green: **#162** FINDING_230 (`Alert` `success` variant; the changed notice takes it;
-Copilot, `TASKS\FINDING_230\`) and **#163** DEPLOY_RETRY (`migrateOnDeploy.ts` retries P1001 / P1002, 4 attempts,
-waits 5 / 10 / 20 s; OpenCode's plan, Codex's build — OpenCode's free quota ran out; `TASKS\DEPLOY_RETRY\`). B1, B2
-and finding 230 below are done. **Next (the owner, 2026-11-28): back to the Claude Code work where it stopped on
-Wednesday 2026-11-25** — item B5 (P3 → WI-C3, the brand surfaces, finding 221); confirm with the owner which first.
-Leftovers: the findings index's Resolved group has 232 and 215 out of number order; four old local `backup/*`
-branches (`lane-b/c-pre-join`, `palette-lab-1/3`) — the owner's call.
+### A. Done in this session (2026-11-28 → 12-01), each verified by the supervisor
+- **Vercel's failure on 6b75df3b** (a database connection failure at the migration step): fixed by the owner's Redeploy.
+- **#162 FINDING_230** (Copilot, launched by the supervisor): `Alert` has a `success` variant; the changed-password notice
+  takes it. `TASKS\FINDING_230\`.
+- **#163 DEPLOY_RETRY** (OpenCode's plan, Codex's build): `migrateOnDeploy.ts` retries P1001 / P1002, four attempts, waits
+  5 / 10 / 20 s; any other failure fails at once. Proven by the supervisor with real Prisma against an unreachable address.
+- **P3** (the owner's A20): the full auth pages keep their card over a berry → plum band. `DESIGN\AUTH\p3\`.
+- **#164 WI-C3** (Claude Code): the band on every `FocusLayout` page, the role `brand-surface`, the pages on the overlay's
+  views; findings 233, 234 resolved, 235, 236 recorded. One targeted review, one fix round. **The auth-in-place track is
+  complete** (#154–#159, #164).
+- **#165 HOME_OPENING** (Claude Code; design by the supervisor with the owner, two picture loops, then the prototype's
+  variant `Home.html?v=opening`): the home page's title and line on `brand-surface` in the new role
+  `brand-surface-foreground`, the search in a card over its lower edge. `TASKS\HOME_OPENING\` (decisions, plan, review,
+  report, `tools\`, `loop1\`, `loop2\`). Merged on the owner's formal word after he compared old (5320) and new (5323).
 
-*(The state as of the morning, kept for the record:)* **`main` = `6b75df3b`** (#161). **Vercel FAILED on 6b75df3b:**
-the build passed, then `apps/api/scripts/migrateOnDeploy.ts` failed with Prisma **P1001, can't reach the Neon database**
-(a connection failure at deploy time, not the PR — #161 is docs only).
+### B. What comes next: **the owner has not chosen**
+He asked for the supervisor's opinion, then asked to hand over first. These are proposals, with the recommendation first:
+1. **Measure the first load of the spaces** (read-only, no code). Evidence so far, none of it a proper measurement:
+   `/api/v1/spaces` took 4.08 s on 11-28 and 4.06 s on 12-01 as a first call, 0.5–1.4 s right after; on 11-30 Home's cards
+   were still skeletons about 3 s after opening. It is what a visitor meets first. Findings 23, 65 and 152 also wait for
+   production measurements.
+2. **Finding 221**, the README's pictures and GIF: no longer waiting for Home. ffmpeg was not installed when last checked.
+3. **Findings 236** (the forgot page drops the focus) **and 235** (carry the email to the sign-in page; 235 needs his yes):
+   one small PR for a free executor. It touches the auth pages: his rule puts a Claude review on auth, so ask.
+4. **Finding 231** waits for his decision: over a page, keep the language the guest was reading (recommended), or not.
+   Session wiring, so a Claude review.
+5. **The sign-in band has no variant in the prototype** (#164 skipped ADR 0020's step; §11). His call.
+6. Seen, not recorded as findings: Home's owners' card draws its button across the whole card at 1440; at 200 % text the
+   layer's fixed-height fields cut their placeholder at 390; the footer is also named a brand surface by ADR 0022.
+7. Leftovers, his call: the findings index lists 232 and 215 at the top of *Resolved*, out of number order; local branches
+   `backup/lane-b-pre-join`, `backup/lane-c-pre-join`, `backup/palette-lab-1`, `backup/palette-lab-3`,
+   `design/palette-lab`, `feat/owner-space-profile-design`; `heavy.mjs` still reads memory through PowerShell (a window
+   flash) and the snapshot tasks' launcher does too (a Windows setting: only with his word).
+8. Older, unchanged: Issue #81, #72, #151; GOOGLE_VERIFY paused; a custom domain; the data notes.
 
-**The owner's weekly Claude usage was at 92 % on 2026-11-26** (Ultra plan). Spend carefully until it renews: small,
-decided tasks go to **Copilot CLI launched by the supervisor, who only watches** (§4); big design work waits.
-
-### A. Merged since the last handoff (2026-11-24 → 27), all verified, CI and Vercel green unless said
-- **#154** ADR 0021 «Sign in where the action is» (docs, by Copilot).
-- **#155** WI-C1 `AdaptiveDialog` (a dialog from 768 px, a full-screen panel below it, Back closes it, focus back to
-  the trigger); `SignInPrompt` on it.
-- **#156** ADR 0022 «The berry on the main action» (docs, by Copilot); ADR 0019 gained a Revised line.
-- **#157** WI-C2 sign in in place: sign-in, register and the reset link's request inside the overlay; the reset page
-  signs in and returns to the space with the held action done; the password's condition as one line everywhere; two
-  Claude reviews (R1 security, R2 experience) → one fix round (S-1 a sign-out lets every held action go; S-2 a per-tab
-  mark on the held intent; and a real bug Chrome found: a temporary-password sign-in in place left a blank page —
-  `PasswordChangeGate` now redirects in an effect when the router is idle). Findings 230–234 recorded.
-- **#158** WI-B the berry main action: role `main-action` (light `spark-600` / white, hover `spark-700`; **dark keeps
-  the ink's light button — the owner's B1**, pinned by a test), opt-in `Button` variant `main`, one main action per
-  screen (~45 call sites; the desk's «تحصيل» rows stay filled ink), a main WhatsApp on the desktop space page;
-  ADR 0022's Revised line (dark).
-- **#159** WI-B2: the auth forms' main action + an audit of every screen and overlay (no deviation; dark shows no
-  berry). Screens with no main action left as they are (the owner may decide otherwise later).
-- **#160** finding 232 (by Copilot): `PASSWORD_RULES` removed, `PasswordRule` a literal union.
-- **#161** finding 215 (by Copilot): docs; with masaha-prototype `19b0581` (Home's «مفتوحة الآن» by `openNow`,
-  `?open=1`; `TodayHours` by Gaza's day). **Vercel failed here (above).**
-
-Task folders: `TASKS\AUTH_IN_PLACE\` (0_OWNER_DECISIONS, 1_ANALYSIS I1–I15, WI-A, WI-C1, WI-C2 with reviews and fix
-round), `TASKS\BERRY_PRIMARY\` (A18, B1, the trial, plan, review, fix round, WI-B2), `TASKS\FINDING_232\`,
-`TASKS\FINDING_215\`, `DESIGN\AUTH\0_OWNER_DECISIONS.md` (A1–A19), `DESIGN\AUTH\round6\`, `inplace-P1\`,
-`inplace-P2\` (the approved pictures). masaha-prototype `main` = `19b0581`, pushed (variants `Space details?v=inplace`,
-`Reset password?v=inplace`).
-
-### B. Next, in the owner's order (nothing is running)
-1. **Vercel:** the owner's Redeploy; check it.
-2. **A retry in `migrateOnDeploy.ts`** (proposed, not approved): retry the connection a few times with a short wait on
-   P1001 before failing the deploy. Small and decided once approved; it touches deployment, so his word first. A
-   Copilot task.
-3. **The window flashes** the owner sees (his question, 2026-11-25; checked — nothing suspicious): the grant script
-   `TASKS\IDENTITY\scripts\heavy.mjs` reads free memory through PowerShell (line ~43) — replace with Node's
-   `os.freemem()` (workspace file, no PR); the scheduled tasks `masaha-workspace-snapshot` and
-   `portfolio-workspace-snapshot` run `powershell.exe -WindowStyle Hidden` (still flashes) — a hidden `wscript`
-   launcher, **only with his word** (a Windows setting). Also seen: `Git for Windows Updater` (git-bash at 11:45 or
-   after boot) and AMD `cncmd.exe` at logon — his to turn off.
-4. **Owner decisions waiting:** finding **231** (a sign-in over a page switches the page to the account's language —
-   keep, or keep the guest's language?); finding **230** (a success variant for `Alert`?). Then Copilot can build them.
-5. **After his limit renews (Claude work):** **P3 → WI-C3** (the full `/login` and `/register` pages on the overlay's
-   form; findings 233, 234 resolve there); the **brand surfaces** (the berry-to-plum scale; the trial showed public
-   pages hold almost no main button, so identity comes from these — start with the home page's opening, pictures
-   first); finding **221** (the README's shots and GIF under ink + berry; ~25 images, ffmpeg not installed — a Claude
-   worker).
-6. Older, unchanged: findings 23, 65, 152 (measurements / retention); Issue #81; GOOGLE_VERIFY paused; a custom
-   domain; the `studio` design worker idea (§2 of the archived 11-24 handoff); data notes («جاردن سبييس», «إليفييت هاب»,
-   Golden Hub's area).
-
-**Claude Code's CLI sign-in** was due to end 2026-11-26 → 29; it was checked logged in on 11-26 (`claude auth status`).
-If a worker fails to start, ask the owner to run `claude auth login`.
+### C. What he has and has not authorised
+- **Not authorised, ask first:** deleting the P3 canvas from claude.ai
+  (`https://claude.ai/artifact/X1g7nwB6Xah2r94VbTLdb9`; he said *not now*, it is saved in `DESIGN\AUTH\p3\`); deleting any
+  old branch; findings 231 and 235; the Windows task launcher; changing ADR 0020 (he chose to follow it as written).
+- **Given for one task only, not standing:** `test:api` left to CI (#162, #163, #165), no Claude review (#162, #163,
+  #165), effort medium (#164, #165), every merge, every push to masaha-prototype.
 
 ## 3. The owner's standing rules
 
@@ -157,16 +134,16 @@ If a worker fails to start, ask the owner to run `claude auth login`.
 
 ## 5. Ledgers
 
-- **Findings:** open 23, 65, 152 (measurements due); 221 (the README's Sea shots); 231 (owner decision);
-  233, 234 (resolve with WI-C3); 230 resolved by #162; 215 resolved by #161, 232 by #160; 229 resolved by #152; 224 by #150; 217, 218, 219, 225, 226, 228 by #149; 220, 222, 223, 227 by #146. The
-  next free number is **235** (check the index). Nothing is carried to the next PR.
+- **Findings:** open 23, 65, 152 (measurements due); 221 (the README's pictures); 231 and 235 (his decisions); 236.
+  Resolved since 11-28: 230 (#162), 233 and 234 (#164). The next free number is **237** (check the index). Nothing is
+  carried to the next PR.
 - **The owner's notes for the refactor:** `REFACTOR_NOTES.md`.
 - **Decisions:** each task's `0_OWNER_DECISIONS.md`; `DESIGN\DECISIONS\` (round 2's settled design decisions — round 3
   may overturn them, each said); `_SHARED\OPEN_DECISIONS.md`; `WORKER_B\DEPLOY\0_OWNER_DECISIONS.md`.
 
 ## 6. The workspace and the machine
 
-- `C:\dev\masaha\workspace\`: `TASKS\` (active: `GOOGLE_VERIFY`, the owner's step only), `DESIGN\` (active: `AUTH`), `WORKER_A\`,
+- `C:\dev\masaha\workspace\`: `TASKS\` (active: none; `GOOGLE_VERIFY` waits for the owner's step), `DESIGN\` (active: none), `WORKER_A\`,
   `WORKER_B\`, `_SHARED\`; `BOARD.md` (keep it true); `REFACTOR_NOTES.md`.
 - **Design folders outside the workspace:**
   - `C:\dev\masaha\free-round\`: the free round's `PROMPT.md`, `PROMPT_4.md` (Codex's fusion), `materials\`, and
@@ -181,7 +158,7 @@ If a worker fails to start, ask the owner to run `claude auth login`.
   Backup: private repo `Basel-Ghonaim/masaha-workspace`, the task `masaha-workspace-snapshot` at **08:00 and 17:30**
   (catches up at the next boot, runs on battery, retries 3×; a failed push is logged as FAILED). It had silently
   failed from 2026-11-09 to 11-20 (a 1.5 GB commit of browser profiles); repaired 2026-11-20.
-- **Worktrees now:** `app` (on `main` 6b75df3b), `app-design` (detached at `ed4d2ee3`; move it to `main` before use; launch folder for headless reviews; its
+- **Worktrees now:** `app` (on `main`), `app-design` (detached at `main`; `git fetch` and move it before use; the launch folder for workers and headless reviews; its
   `.env` on `masaha_dev` + `masaha_design_test`; Prisma client regenerated 2026-11-16). Removed 2026-11-16/17: `app-dr`,
   `app-cr` (junction-safe; an empty `app-cr` folder may remain, §2 C1). Removed on 2026-11-14: `app-b` (its branch
   `design/palette-lab` kept), `app-review`, 17 leftover lane folders; their uncommitted work in
@@ -346,3 +323,40 @@ If a worker fails to start, ask the owner to run `claude auth login`.
   pane not signed in): ask the owner to paste them.
 - **Window flashes on the owner's laptop** come from our scheduled snapshot tasks and the grant script's PowerShell
   calls (and Git's updater, AMD) — checked 2026-11-27: every process known and signed; nothing suspicious.
+
+## 11. Learned on 2026-11-28 → 12-01
+
+- **The prototype comes first (ADR 0020; the owner's explicit choice, 2026-11-30):** pictures with him → a variant in
+  masaha-prototype, its decision file → his approval → production. On #164 the supervisor recorded a picture, skipped the
+  variant and did not say so: an unstated override. Any step skipped is said before it is skipped.
+- **Draw over the real page:** an injected stylesheet on the live site, Arabic, two widths, both themes, with the current
+  page beside it, gave him a choice in one sitting (`TASKS\HOME_OPENING\tools\draw.mjs`, `draw2.mjs`). Measure the text's
+  contrast from the pixels under it (`tools\contrast.py`; pure Python, PIL is not installed). `tools\built.mjs` and
+  `proto.mjs` measure a running page and the prototype.
+- **He compares before merging:** start old and new together (`api-app` / `web-app` 3320 / 5320 on `main`; `api-before` /
+  `web-before` 3323 / 5323 on the PR) and prove they serve the same data. Theme and language are stored per port; cookies
+  are shared across ports, so no sign-in in both.
+- **The app stops preview servers after about 30 idle minutes.** Say so when giving links, and look before claiming that
+  they run.
+- **Count every commit subject when reviewing a plan** (≤ 50). Three long ones passed the supervisor's review of #164's
+  plan and cost part of a fix round.
+- **A plan may treat an unanswered question as decided** (D5 in DEPLOY_RETRY). Compare its "settled" list with his words.
+- **Watch for a stall, not only for a report:** Codex sat interrupted for 1 h 40 before anyone looked. The watcher of #165
+  (the session file's and the grant log's times, 40 minutes) is the model. The owner's outages cut workers too: check
+  whether the approval ever reached the session (its `.jsonl`) before saying that a phase ran.
+- **Executors:** OpenCode's free quota can end between two phases; Codex continued from a plan and a review file without
+  loss; Copilot takes 17–25 credits for a two-commit web PR with a full local verification.
+- **`check:build` fails locally without `NODE_ENV=production`** (the known false alarm): put it in every prompt.
+- **A dashboard Redeploy does post a new commit status.** The owner's Chrome, as the extension sees it, is not signed in
+  to the hosting dashboard: never sign in; ask him.
+- **Auto mode may return "no verdict"** for parallel Bash calls that each begin with `cd`: it is not a denial. Re-send
+  exactly as the message says, or run them one by one.
+- **Bash here-documents can eat backslashes** (`C:\\…` became `C:\…` inside a JavaScript string): use forward slashes in
+  scripts, or the Write tool. `grep` with `$'\x00'` matches every line: check control characters with Python.
+- **Edit needs a Read of that file first, and a background snapshot or script makes it stale:** for `BOARD.md`, a small
+  Python insert after the heading is the reliable way; check that it landed.
+- **Every reply to him is in Arabic,** progress lines included. One closing message went out in English on 11-29, and he
+  had to be told.
+- **Prove that a deployment is live by its content,** not by `Last-Modified`: on the live site that header is the time
+  the edge cached the page, so after a deployment it is only the time of your own first request. Fetch the page's CSS
+  file and look for something the PR added (as `text-brand-surface-foreground` for #165).

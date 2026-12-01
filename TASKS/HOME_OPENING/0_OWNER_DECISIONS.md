@@ -72,3 +72,9 @@ the English page.
 **2026-11-30 - the owner approved the variant `opening`** («اعتمده وارفعه»): pushed to masaha-prototype, `4d326d1`.
 The production prompt written: `1_PLAN_AND_EXEC_PROMPT.md`. **Open:** `test:api` left to CI for this item (no API change);
 no Claude review (proposed).
+
+**2026-12-01 - the plan approved by the owner** («موافق»), with `2b_SUPERVISOR_REVIEW.md`: S3 yes, `test:api` left to CI,
+no Claude review. He resumed the worker's session and pasted the approval: phase 2.
+
+**2026-12-01 - #165 merged** (the owner's formal word, after comparing the two versions side by side), pinned to 30ba2156;
+`main` = 60d85315. masaha-prototype `9d6ddf1`: built in masaha by #165.
