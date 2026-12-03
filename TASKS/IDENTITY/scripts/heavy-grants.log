@@ -2351,3 +2351,20 @@
 2026-12-01 10:37:50  home    END    slot-1 exit 0 after 123 s, free 4661808 KB  node C:/Users/basel/AppData/Local/Temp/claude/afc2afa6382240de/0bb1d16f-92dd-4e96-9f65-01d7a3848683/scratchpad/pass.mjs
 2026-12-01 10:38:20  home    GRANT  slot-1 free 4639704 KB (single)  node C:/Users/basel/AppData/Local/Temp/claude/afc2afa6382240de/0bb1d16f-92dd-4e96-9f65-01d7a3848683/scratchpad/pass2.mjs  (cwd C:\dev\masaha\app-design)
 2026-12-01 10:38:40  home    END    slot-1 exit 0 after 19 s, free 4750488 KB  node C:/Users/basel/AppData/Local/Temp/claude/afc2afa6382240de/0bb1d16f-92dd-4e96-9f65-01d7a3848683/scratchpad/pass2.mjs
+2026-12-03 14:32:17  cold    GRANT  slot-1 free 6216356 KB (single)  npx vitest run --project api apps/api/src/shared/http/requestLogging.api.test.ts  (cwd C:\dev\masaha\app-design)
+2026-12-03 14:32:21  cold    END    slot-1 exit 1 after 3 s, free 6149544 KB  npx vitest run --project api apps/api/src/shared/http/requestLogging.api.test.ts
+2026-12-03 14:32:27  cold    GRANT  slot-1 free 6453940 KB (single)  npm run test:api -w @masaha/api -- src/shared/http/requestLogging.api.test.ts  (cwd C:\dev\masaha\app-design)
+2026-12-03 14:32:43  cold    END    slot-1 exit 0 after 16 s, free 6187928 KB  npm run test:api -w @masaha/api -- src/shared/http/requestLogging.api.test.ts
+2026-12-03 14:32:49  cold    GRANT  slot-1 free 6210588 KB (single)  npm run test:api -w @masaha/api -- src/shared/http/requestLogging.api.test.ts  (cwd C:\dev\masaha\app-design)
+2026-12-03 14:33:01  cold    END    slot-1 exit 1 after 11 s, free 6095820 KB  npm run test:api -w @masaha/api -- src/shared/http/requestLogging.api.test.ts
+2026-12-03 14:33:45  cold    GRANT  slot-1 free 6044384 KB (single)  npm run lint  (cwd C:\dev\masaha\app-design)
+2026-12-03 14:37:07  cold    END    slot-1 exit 0 after 201 s, free 7052356 KB  npm run lint
+2026-12-03 14:37:12  cold    GRANT  slot-1 free 7023356 KB (single)  npm run typecheck  (cwd C:\dev\masaha\app-design)
+2026-12-03 14:38:14  cold    END    slot-1 exit 0 after 61 s, free 6545140 KB  npm run typecheck
+2026-12-03 14:38:16  cold    GRANT  slot-1 free 6742072 KB (single)  npm run check:classes  (cwd C:\dev\masaha\app-design)
+2026-12-03 14:38:22  cold    END    slot-1 exit 0 after 4 s, free 6475400 KB  npm run check:classes
+2026-12-03 14:38:24  cold    GRANT  slot-1 free 6275756 KB (single)  npm run test:unit  (cwd C:\dev\masaha\app-design)
+2026-12-03 14:39:40  cold    END    slot-1 exit 0 after 75 s, free 6826724 KB  npm run test:unit
+2026-12-03 14:39:43  cold    GRANT  slot-1 free 6710272 KB (single)  npm run test:component  (cwd C:\dev\masaha\app-design)
+2026-12-03 14:50:07  cold    END    slot-1 exit 0 after 623 s, free 6845864 KB  npm run test:component
+2026-12-03 14:50:15  cold    GRANT  slot-1 free 6787044 KB (single)  npm run test:api  (cwd C:\dev\masaha\app-design)
