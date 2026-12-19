@@ -14,7 +14,16 @@ writeFileSync(html, `<!doctype html><html><head><meta charset="utf-8">
 <script src="${pathToFileURL(resolve('node_modules/docx-preview/dist/docx-preview.min.js')).href}"></script>
 <style>body{margin:0;background:#ddd}</style></head><body><div id="c"></div><script>
 const bin = atob('${b64}'); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-docx.renderAsync(new Blob([u]), document.getElementById('c'), null, { breakPages: true, ignoreLastRenderedPageBreak: false }).then(() => { window.done = true; }).catch((e) => { window.err = String(e); });
+docx.renderAsync(new Blob([u]), document.getElementById('c'), null, { breakPages: true, ignoreLastRenderedPageBreak: false }).then(async () => {
+  const x = await (await JSZip.loadAsync(u)).file('word/document.xml').async('string');
+  const d = new DOMParser().parseFromString(x, 'application/xml'), W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  const T = [...d.getElementsByTagNameNS(W, 'tbl')], H = [...document.querySelectorAll('#c table')];
+  T.forEach((t, i) => { if (t.getElementsByTagNameNS(W, 'bidiVisual').length && H[i]) H[i].style.direction = 'rtl'; });
+  const off = [...d.getElementsByTagNameNS(W, 'p')].filter((q) => [...q.getElementsByTagNameNS(W, 'bidi')].some((b) => ['false', '0'].includes(b.getAttributeNS(W, 'val')))).map((q) => q.textContent);
+  document.querySelectorAll('#c p').forEach((q) => { if (off.includes(q.textContent)) q.style.direction = 'ltr'; });
+  window.info = JSON.stringify({ tables: [T.length, H.length], ltr: off.length });
+  window.done = true;
+}).catch((e) => { window.err = String(e); });
 </script></body></html>`);
 const PORT = 9383, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const proc = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files', `--user-data-dir=${PROFILE}`, `--remote-debugging-port=${PORT}`, 'about:blank'], { stdio: 'ignore' });
@@ -33,7 +42,7 @@ try {
   let st; for (let i = 0; i < 150; i++) { await sleep(300); st = await run('window.err || (window.done ? "ok" : "")'); if (st) break; }
   console.log('render', st);
   const n = await run('document.querySelectorAll("section.docx").length');
-  console.log('pages', n);
+  console.log('pages', n, await run('window.info'));
   for (const spec of PAGES.split(',')) {
     const [p, off = 0, hh = 0] = spec.split(':').map(Number);
     const box = JSON.parse(await run(`JSON.stringify(document.querySelectorAll("section.docx")[${p - 1}]?.getBoundingClientRect() ?? null)`));

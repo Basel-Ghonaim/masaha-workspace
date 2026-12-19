@@ -13,27 +13,38 @@ const font = { ascii: FONT, hAnsi: FONT, cs: FONT, eastAsia: FONT };
 
 // ---------- helpers ----------
 // A text with [[...]] marks a placeholder the owner must complete: highlighted.
+// Arabic text is marked right-to-left; a Latin phrase inside it is its own left-to-right run, held by
+// left-to-right marks, so its brackets and slashes keep their order.
+const AR = /[\u0600-\u06FF]/, LRM = '\u200E';
+const LATIN = /(\{[^\u0600-\u06FF]*\}|\d[\d.,]*(?:\u2013\d+)?\$|(?:\{ ?|\/)?[A-Za-z][A-Za-z0-9 _\-\/.,:&'\u2019+]*(?:\([A-Za-z0-9]+\)|[A-Za-z0-9])(?: ?\})?)/;
+function pieces(t) {
+  if (!AR.test(t)) return /[A-Za-z]/.test(t) ? [[LRM + t + LRM, false]] : [[t, true]];
+  return t.split(LATIN).map((x, k) => (k % 2 ? [LRM + x + LRM, false] : [x, true])).filter(([x]) => x);
+}
 function runs(text, o = {}) {
-  const parts = String(text).split(/(\[\[[^\]]+\]\])/);
-  return parts.filter(Boolean).map((p) => {
+  return String(text).split(/(\[\[[^\]]+\]\])/).filter(Boolean).flatMap((p) => {
     const ph = p.startsWith('[[');
-    return new TextRun({
-      text: ph ? `[${p.slice(2, -2)}]` : p, font, rightToLeft: true,
+    return pieces(ph ? `[${p.slice(2, -2)}]` : p).map(([t, rtl]) => new TextRun({
+      text: t, font, rightToLeft: rtl,
       size: o.size ?? 24, sizeComplexScript: o.size ?? 24, bold: o.bold, boldComplexScript: o.bold,
       color: o.color, highlight: ph ? 'yellow' : undefined, italics: o.italics, italicsComplexScript: o.italics,
-    });
+    }));
   });
 }
 const P = (text, o = {}) => new Paragraph({
   bidirectional: true, alignment: o.align ?? AlignmentType.BOTH,
   spacing: { after: o.after ?? 120, line: 340 }, keepNext: o.keepNext, children: runs(text, o),
 });
-const H1 = (t) => new Paragraph({ heading: HeadingLevel.HEADING_1, bidirectional: true, alignment: AlignmentType.START, pageBreakBefore: true, children: runs(t, { size: 34, bold: true, color: '5B1F45' }) });
-const H2 = (t) => new Paragraph({ heading: HeadingLevel.HEADING_2, bidirectional: true, alignment: AlignmentType.START, children: runs(t, { size: 28, bold: true, color: '5B1F45' }) });
-const H3 = (t) => new Paragraph({ heading: HeadingLevel.HEADING_3, bidirectional: true, alignment: AlignmentType.START, children: runs(t, { size: 25, bold: true }) });
+const H1 = (t) => ++list && new Paragraph({ heading: HeadingLevel.HEADING_1, bidirectional: true, pageBreakBefore: true, children: runs(t, { size: 34, bold: true, color: '5B1F45' }) });
+const H2 = (t) => ++list && new Paragraph({ heading: HeadingLevel.HEADING_2, bidirectional: true, children: runs(t, { size: 28, bold: true, color: '5B1F45' }) });
+const H3 = (t) => ++list && new Paragraph({ heading: HeadingLevel.HEADING_3, bidirectional: true, children: runs(t, { size: 25, bold: true }) });
 const B = (text, level = 0) => new Paragraph({ bidirectional: true, alignment: AlignmentType.BOTH, numbering: { reference: 'bullets', level }, spacing: { after: 60, line: 320 }, children: runs(text) });
-const N = (text) => new Paragraph({ bidirectional: true, alignment: AlignmentType.BOTH, numbering: { reference: 'numbers', level: 0 }, spacing: { after: 60, line: 320 }, children: runs(text) });
+let list = 0;
+const N = (text) => new Paragraph({ bidirectional: true, alignment: AlignmentType.BOTH, numbering: { reference: 'numbers', level: 0, instance: list }, spacing: { after: 60, line: 320 }, children: runs(text) });
 const BL = (label, text) => new Paragraph({ bidirectional: true, alignment: AlignmentType.BOTH, numbering: { reference: 'bullets', level: 0 }, spacing: { after: 60, line: 320 }, children: [...runs(label + ': ', { bold: true }), ...runs(text)] });
+
+const EN = (text) => new Paragraph({ bidirectional: false, alignment: AlignmentType.LEFT, numbering: { reference: 'numbers', level: 0, instance: list }, spacing: { after: 60, line: 320 },
+  children: [new TextRun({ text, font, size: 24 })] });
 
 let figNo = 0;
 function pngSize(file) { const b = fs.readFileSync(file); return [b.readUInt32BE(16), b.readUInt32BE(20)]; }
@@ -58,7 +69,7 @@ function TBL(head, rows, widths, o = {}) {
     borders, width: { size: widths[i], type: WidthType.DXA },
     shading: isHead ? { type: ShadingType.CLEAR, fill: 'F1E4EC', color: 'auto' } : undefined,
     margins: { top: 60, bottom: 60, left: 100, right: 100 },
-    children: [new Paragraph({ bidirectional: true, alignment: AlignmentType.START, children: runs(t, { size: o.size ?? 21, bold: isHead }) })],
+    children: [new Paragraph({ bidirectional: true, children: runs(t, { size: o.size ?? 21, bold: isHead }) })],
   });
   return new Table({
     width: { size: total, type: WidthType.DXA }, columnWidths: widths, visuallyRightToLeft: true,
@@ -72,6 +83,7 @@ const GAP = () => new Paragraph({ children: [], spacing: { after: 120 } });
 const body = [];
 const add = (...xs) => xs.flat().forEach((x) => body.push(x));
 
+
 // Cover
 add(
   new Paragraph({ children: [], spacing: { before: 1800 } }),
@@ -81,11 +93,11 @@ add(
   P('«مساحة»: منصة رقمية لمساحات العمل المشتركة في قطاع غزة', { align: AlignmentType.CENTER, size: 40, bold: true, color: '5B1F45' }),
   P('دليل عام بالحالة الحية، ولوحة تحكم لأصحاب المساحات وموظفي الاستقبال وإدارة المنصة', { align: AlignmentType.CENTER, size: 26, color: '444444' }),
   new Paragraph({ children: [], spacing: { after: 900 } }),
-  P('إعداد الطالب: [[اسم الطالب]]', { align: AlignmentType.CENTER }),
-  P('الرقم الجامعي: [[الرقم الجامعي]]', { align: AlignmentType.CENTER }),
+  P('إعداد الطالب: باسل علاء محمد غنيم', { align: AlignmentType.CENTER }),
+  P('الرقم الجامعي: 0160012110323', { align: AlignmentType.CENTER }),
   P('إشراف: [[اسم مدرّس المقرر]]', { align: AlignmentType.CENTER }),
-  P('[[اسم الجامعة / الكلية / القسم]]', { align: AlignmentType.CENTER }),
-  P('الفصل الدراسي: [[الفصل والعام الدراسي]]', { align: AlignmentType.CENTER }),
+  P('جامعة القدس المفتوحة — كلية التكنولوجيا', { align: AlignmentType.CENTER }),
+  P('الفصل الدراسي: الأول 2026/2027', { align: AlignmentType.CENTER }),
   new Paragraph({ children: [new PageBreak()] }),
   P('جدول المحتويات', { align: AlignmentType.CENTER, size: 30, bold: true }),
   new TableOfContents('جدول المحتويات', { hyperlink: true, headingStyleRange: '1-2' }),
@@ -153,8 +165,9 @@ add(
   ], [2000, 3300, 3726]),
   GAP(),
   H2('1.7 أساليب جمع البيانات'),
-  BL('الزيارات الميدانية والمسح', 'أجرى الباحث مسحًا لمساحات عمل حقيقية (بتاريخ 28 سبتمبر 2026) لجمع بياناتها (الأسعار، الساعات، المرافق، التواصل) وفهم طريقة عملها. من أهم نتائجه: أن أصحاب المساحات لا ينشرون عدد المقاعد لأنه معلومة تجارية حساسة، فتقرر عرض حالة «متاحة / ممتلئة / مغلقة» بدل الأعداد. [[يُكمل: عدد المساحات التي شملها المسح، والمناطق، وطريقة المسح (زيارة / اتصال / استبيان)]]'),
-  BL('المقابلات', 'مقابلات غير رسمية مع أصحاب مساحات وموظفي استقبال حول طريقة تسجيل الحضور والاشتراكات والديون. [[يُكمل أو يُحذف: هل أُجريت مقابلات؟ مع كم شخص؟]]'),
+  BL('البحث في مواقع التواصل الاجتماعي', 'بحث الباحث في صفحات مساحات العمل على مواقع التواصل الاجتماعي (مسح بتاريخ 28 سبتمبر 2026) وجمع منها بياناتها المنشورة: الأسعار، الساعات، المرافق، ووسائل التواصل. من أهم نتائجه: أن أصحاب المساحات لا ينشرون عدد المقاعد لأنه معلومة تجارية حساسة، فتقرر عرض حالة «متاحة / ممتلئة / مغلقة» بدل الأعداد.'),
+  BL('التجربة الشخصية على أرض الواقع', 'ارتاد الباحث بنفسه عددًا من مساحات العمل واستخدمها، فلاحظ طريقة الاستقبال وتسجيل الحضور والدفع كما يمر بها الزائر.'),
+  BL('المقابلة', 'أُجريت مقابلة مع صاحب مساحة عمل، سُئل فيها عن بيانات مساحته، وعن حاجته إلى مكان واحد يدير منه مساحته. رأى أن الفكرة جيدة وقد تفيده، وشجّع على الاستمرار فيها.'),
   BL('الملاحظة وتحليل الوثائق القائمة', 'مراجعة القنوات التي تعلن بها المساحات اليوم (صفحات التواصل الاجتماعي، مجموعات واتساب) وما تنشره من أسعار وساعات، ومقارنتها بالواقع.'),
   BL('النماذج الأولية (Prototyping)', 'بناء نموذج أولي تفاعلي لكل شاشات النظام قبل البرمجة، ومراجعته على جولات متكررة، وتعديل التصميم بناءً على الملاحظات قبل اعتماده.'),
   BL('القياس في بيئة التشغيل', 'بعد النشر، جُمعت بيانات أداء فعلية من سجلات الخادم (مثل زمن أول طلب بعد فترة خمول)، واستُخدمت لتحسين النظام (انظر الفصل الثالث).'),
@@ -167,7 +180,7 @@ add(
   P('النظام المقترح تطبيق ويب واحد يخدم الواجهة العامة ولوحة التحكم معًا، ويتصل بخادم برمجي (API) وقاعدة بيانات علائقية. يحدد دور المستخدم ما يراه: الزائر يرى الدليل، والمستخدم المسجل يرى حسابه ومفضلته وبلاغاته، وصاحب المساحة وموظفه يريان لوحة تحكم مساحتهما بصلاحيات مختلفة، ومدير المنصة يرى إدارة المنصة. وتُفرض الصلاحيات على الخادم دائمًا، فإخفاء زر في الواجهة ليس صلاحية.'),
   P('يغطي الإصدار الأول (v1) 21 قدرة وظيفية، من أهمها: الدليل والخريطة وصفحة المساحة، والحسابات والدخول بجوجل واستعادة كلمة المرور، والاستقبال والزيارات والاشتراكات والباقات والمدفوعات والديون، والإعلانات وتمديد الاشتراكات بعد الإغلاق، وبلاغات البيانات، والمفضلة، والمالية والإشغال، وسجل التدقيق، وإعدادات المنصة. ويستبعد صراحة: الدفع الإلكتروني، والدخول برمز QR، والحجز المسبق، والتقييمات، والإشعارات الآلية بالرسائل.'),
   H2('2.2 وصف النظام القائم'),
-  P('[[للتأكيد: راجع هذا الوصف وعدّله بحسب ما رأيته في المسح]] تعمل مساحات العمل في قطاع غزة اليوم دون نظام معلومات موحّد، على النحو الآتي:'),
+  P('تعمل مساحات العمل في قطاع غزة اليوم دون نظام معلومات موحّد، على النحو الآتي:'),
   BL('الإعلان والمعلومات', 'تنشر كل مساحة أسعارها وأوقاتها على صفحتها في وسائل التواصل الاجتماعي، وكثيرًا ما تكون قديمة أو ناقصة، ولا يوجد مكان واحد يقارن بينها.'),
   BL('معرفة الحالة الآن', 'يسأل الزائر عبر واتساب أو الهاتف: هل أنتم مفتوحون؟ هل يوجد مكان؟ هل الكهرباء والإنترنت متوفرة؟ وقد لا يأتيه رد، أو يذهب فيجد المكان ممتلئًا أو مغلقًا.'),
   BL('الاستقبال', 'يُسجّل الحضور في دفتر ورقي أو جدول Excel، وتُحسب مدة الزيارة وأجرتها يدويًا.'),
@@ -177,13 +190,13 @@ add(
   H2('2.3 تكاليف المشروع'),
   P('بُني النظام بجهد فردي، وبأدوات مفتوحة المصدر، ويعمل حاليًا على الخطط المجانية لخدمات الاستضافة؛ لذلك يُقدَّر التكليف على مرحلتين: التطوير، والتشغيل بعد الإطلاق الرسمي. الأسعار بالدولار الأمريكي كما نشرتها الخدمات في ديسمبر 2026، وهي تقديرية.'),
   TBL(['البند', 'الآن (قبل الإطلاق)', 'بعد الإطلاق (تقديري)', 'ملاحظات'], [
-    ['التطوير', 'جهد ذاتي', '[[قدّر عدد الساعات × أجر الساعة إن طُلب]]', 'نحو 10 أسابيع (26 سبتمبر – 6 ديسمبر 2026)، 1,147 تعديلًا (commit) و166 طلب دمج'],
+    ['التطوير', 'جهد ذاتي', 'جهد ذاتي', 'نحو 10 أسابيع (26 سبتمبر – 6 ديسمبر 2026)، 1,147 تعديلًا (commit) و166 طلب دمج'],
     ['استضافة الموقع والخادم', '0$ (الخطة المجانية)', '20$ شهريًا', 'خطة Pro لدى مزوّد الاستضافة'],
     ['قاعدة البيانات', '0$ (الخطة المجانية، تنام عند الخمول)', 'نحو 20$ شهريًا', 'إبقاؤها تعمل دائمًا: 0.25 وحدة حوسبة × 730 ساعة × 0.106$ ≈ 19.3$، والتخزين أقل من 1$'],
     ['تخزين الصور', '0$', '0$', 'ضمن الحصة المجانية لحجم المنصة الحالي'],
-    ['اسم النطاق (Domain)', '—', '[[سعر النطاق سنويًا، نحو 10–15$]]', 'تقدير؛ يختلف حسب الامتداد'],
+    ['اسم النطاق (Domain)', '0$ (نطاق فرعي مجاني)', '—', 'يعمل الموقع على نطاق فرعي مجاني من منصة Vercel، ولم يُشترَ نطاق خاص حتى الآن'],
     ['الأدوات والبرمجيات', '0$', '0$', 'React وNode.js وPostgreSQL وغيرها مفتوحة المصدر'],
-    ['المجموع التشغيلي', '0$ شهريًا', 'نحو 40$ شهريًا (≈ 480$ سنويًا) + النطاق', ''],
+    ['المجموع التشغيلي', '0$ شهريًا', 'نحو 40$ شهريًا (≈ 480$ سنويًا)', ''],
   ], [1900, 1900, 2100, 3126]),
   P('ملاحظة: استُبعد التحقق برسائل SMS من الإصدار الأول لأن تكلفة الرسالة الواحدة إلى فلسطين نحو 0.41$.', { size: 21, color: '555555' }),
   H2('2.4 مخططات لغة النمذجة الموحدة (UML)'),
@@ -252,7 +265,10 @@ add(
     ['التشغيل', 'منصة استضافة سحابية', 'الواجهة والخادم على نطاق واحد، والخادم كدالة سحابية (Serverless)'],
   ], [1800, 2400, 4826]),
   GAP(),
-  P('تمر كل الطلبات بعنوان واحد /api/v1، وتعود بغلاف موحّد: نجاح { success: true, data } أو فشل { success: false, error: { type, message, requestId } }، فيعرض الموقع رسالة مفهومة ومعرّف الطلب للدعم الفني.'),
+  P('تمر كل الطلبات بعنوان واحد /api/v1، وتعود بغلاف موحّد، للنجاح ثم للفشل:'),
+  P('{ success: true, data }', { align: AlignmentType.CENTER, size: 21 }),
+  P('{ success: false, error: { type, message, requestId } }', { align: AlignmentType.CENTER, size: 21 }),
+  P('فيعرض الموقع رسالة مفهومة ومعرّف الطلب للدعم الفني.'),
   H2('3.2 مكونات واجهة المخاطبة'),
   P('بُنيت الواجهة على نظام تصميم واحد (Design System) يحدد الألوان بأدوارها (رموز دلالية لا ألوان مباشرة)، والخطوط، والمسافات، والمكونات المشتركة: الأزرار، الحقول، البطاقات، الجداول، النوافذ المنبثقة، الشارات، التنبيهات، القوائم. وتُطبّق عليها قواعد الوصول (Accessibility): تباين ألوان كافٍ، تنقل بلوحة المفاتيح، وتسميات للقارئ الصوتي.'),
   P('الشاشات الرئيسية للواجهة العامة (لقطات من الموقع المنشور، بالعربية والوضع الفاتح):'),
@@ -260,7 +276,11 @@ add(
   ...FIG('shots/directory.png', 'دليل المساحات: البحث والتصفية والبطاقات بحالتها', 600, 760, 1),
   ...FIG('shots/space.png', 'صفحة المساحة: الصور والحالة والمعلومات', 600, 760, 1),
   ...FIG('shots/login.png', 'صفحة تسجيل الدخول', 600, 760, 1),
-  P('أما لوحة التحكم فتضم: «نظرة عامة»، «الاستقبال» (الحاضرون الآن، الدخول والخروج، الحالة الحية)، «العملاء» وملف العميل، «الباقات والأسعار»، «المدفوعات»، «المالية والتقارير»، «الإعلانات»، «بلاغات البيانات»، «الفريق والإعدادات» و«سجل التدقيق»؛ ويظهر لكل دور ما يخصه فقط. [[اختياري: أضف لقطات من لوحة التحكم بحساب تجريبي]]'),
+  P('أما لوحة التحكم فتضم: «نظرة عامة»، «مكتب الاستقبال» (الحاضرون الآن، الدخول والخروج، الحالة الحية)، «الزبائن» وملف الزبون، «الدفعات»، «المالية والتقارير»، «الباقات والأسعار»، «ملف المساحة»، «الإعلانات»، «بلاغات البيانات»، «الموظفون»، «سجل التدقيق» و«الإعدادات»؛ ويظهر لكل دور ما يخصه فقط.'),
+  P('اللقطات الآتية من نسخة محلية للنظام ببيانات تجريبية: الأسماء والأرقام والمبالغ فيها ليست حقيقية.'),
+  ...FIG('shots/dash-desk.png', 'لوحة التحكم — مكتب الاستقبال: الحاضرون والزيارات غير المحصّلة (بيانات تجريبية)', 600, 760, 1.5),
+  ...FIG('shots/dash-customers.png', 'لوحة التحكم — الزبائن: الاشتراكات وحالتها والأرصدة (بيانات تجريبية)', 600, 760, 1.5),
+  ...FIG('shots/dash-finance.png', 'لوحة التحكم — المالية والتقارير: دخل الأشهر (بيانات تجريبية)', 600, 760, 1.5),
   H2('3.3 تصميم المدخلات والمخرجات ومواصفاتها'),
   H3('أ. المدخلات'),
   P('كل مدخل يُتحقق منه مرتين بالقواعد نفسها (من الحزمة المشتركة): في المتصفح لإظهار الخطأ فورًا، وفي الخادم قبل أي قراءة أو كتابة.'),
@@ -334,17 +354,17 @@ add(
 add(
   H1('المراجع'),
   H2('المراجع العربية'),
-  N('[[يُكمل: كتاب المقرر (المؤلف، العنوان، الناشر، السنة)]]'),
-  N('[[يُكمل: مرجع عربي في تحليل وتصميم النظم أو هندسة البرمجيات]]'),
+  N('جامعة القدس المفتوحة. هندسة البرمجيات (كتاب المقرر رقم 1494).'),
+  N('ياسين، سعد غالب. (2018). تحليل وتصميم نظم المعلومات. دار المناهج للنشر والتوزيع.'),
   H2('المراجع الأجنبية'),
-  N('Sommerville, I. (2016). Software Engineering (10th ed.). Pearson.'),
-  N('Pressman, R. S., & Maxim, B. R. (2020). Software Engineering: A Practitioner’s Approach (9th ed.). McGraw-Hill Education.'),
-  N('Fowler, M. (2004). UML Distilled: A Brief Guide to the Standard Object Modeling Language (3rd ed.). Addison-Wesley.'),
-  N('Booch, G., Rumbaugh, J., & Jacobson, I. (2005). The Unified Modeling Language User Guide (2nd ed.). Addison-Wesley.'),
-  N('Object Management Group. (2017). OMG Unified Modeling Language (OMG UML), Version 2.5.1. https://www.omg.org/spec/UML/2.5.1'),
-  N('Fowler, M. (2002). Patterns of Enterprise Application Architecture. Addison-Wesley.'),
-  N('PostgreSQL Global Development Group. PostgreSQL Documentation. https://www.postgresql.org/docs/'),
-  N('React Documentation. https://react.dev'),
+  EN('Sommerville, I. (2016). Software Engineering (10th ed.). Pearson.'),
+  EN('Pressman, R. S., & Maxim, B. R. (2020). Software Engineering: A Practitioner’s Approach (9th ed.). McGraw-Hill Education.'),
+  EN('Fowler, M. (2004). UML Distilled: A Brief Guide to the Standard Object Modeling Language (3rd ed.). Addison-Wesley.'),
+  EN('Booch, G., Rumbaugh, J., & Jacobson, I. (2005). The Unified Modeling Language User Guide (2nd ed.). Addison-Wesley.'),
+  EN('Object Management Group. (2017). OMG Unified Modeling Language (OMG UML), Version 2.5.1. https://www.omg.org/spec/UML/2.5.1'),
+  EN('Fowler, M. (2002). Patterns of Enterprise Application Architecture. Addison-Wesley.'),
+  EN('PostgreSQL Global Development Group. PostgreSQL Documentation. https://www.postgresql.org/docs/'),
+  EN('React Documentation. https://react.dev'),
 );
 
 // Appendix: data dictionary
@@ -367,7 +387,7 @@ dict.forEach((m, i) => {
 
 // ---------- document ----------
 const doc = new Document({
-  creator: 'Masaha', title: 'تحليل نظام مساحة', features: { updateFields: true },
+  creator: 'باسل علاء محمد غنيم', lastModifiedBy: 'باسل علاء محمد غنيم', title: 'تحليل نظام مساحة', features: { updateFields: true },
   styles: {
     default: { document: { run: { font: FONT, size: 24 } } },
     paragraphStyles: [
@@ -389,4 +409,15 @@ const doc = new Document({
   }],
 });
 
-Packer.toBuffer(doc).then((buf) => { fs.writeFileSync(process.argv[2], buf); console.log('written', process.argv[2], buf.length, 'bytes,', figNo, 'figures'); });
+const JSZip = require('jszip');
+Packer.toBuffer(doc).then(async (buf) => {
+  const zip = await JSZip.loadAsync(buf);
+  const edit = async (name, f) => { const a = await zip.file(name).async('string'); const b = f(a); if (a === b) throw new Error(`nothing changed in ${name}`); zip.file(name, b, { createFolders: false }); };
+  await edit('word/document.xml', (x) => x.replace('<w:docGrid', '<w:bidi/><w:docGrid'));
+  await edit('word/styles.xml', (x) => x
+    .replace(/<w:pPrDefault\s*\/>|<w:pPrDefault><w:pPr\s*\/><\/w:pPrDefault>/, '<w:pPrDefault><w:pPr><w:bidi/></w:pPr></w:pPrDefault>')
+    .replace(/(<w:rPrDefault><w:rPr>.*?)(<\/w:rPr>)/s, '$1<w:lang w:val="en-US" w:bidi="ar-SA"/>$2'));
+  const out = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });
+  fs.writeFileSync(process.argv[2], out);
+  console.log('written', process.argv[2], out.length, 'bytes,', figNo, 'figures');
+});
